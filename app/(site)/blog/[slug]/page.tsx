@@ -19,6 +19,7 @@ import { LayoutTypeDemo } from "@/components/blog/LayoutTypeDemo";
 import { PageLayoutDemo } from "@/components/blog/PageLayoutDemo";
 import { ReadingResume } from "@/components/blog/ReadingResume";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
+import { SectionPatternDemo } from "@/components/blog/SectionPatternDemo";
 import { SeriesNav } from "@/components/blog/SeriesNav";
 import {
   SeriesMarkRead,
@@ -162,6 +163,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   LayoutDemo,
                   LayoutTypeDemo,
                   PageLayoutDemo,
+                  SectionPatternDemo,
                 }}
               />
               {seriesToc ? (

@@ -1,0 +1,535 @@
+---
+title: "Visual Hierarchy and Spacing: How to Tell AI What Matters and How Much Room It Gets"
+description: "Visual hierarchy and spacing explained for people who direct AI: size, weight, contrast, position, grouping, spacing scales, density, and reading patterns, each with a live demo, real examples, key terms, and a copyable prompt."
+date: "2026-12-05"
+tags: ["css", "tailwind", "layout"]
+featured: false
+draft: false
+series: "ui-layout"
+part: 3
+---
+
+Ask an AI tool for "a clean pricing card" and you often get five lines of the same size, the same weight, and the same gap. Nothing leads. Nothing looks grouped. The layout is correct, but the page does not say what matters.
+
+Two ideas fix that. **Visual hierarchy** is the order in which the eye reads a page. **Spacing** is how far apart things sit, which tells the eye what belongs together. This page gives you the words for both, so you can ask for them directly.
+
+This is part 3 of **UI Layout, Explained**. [Part 1](/blog/layout-grid-basics) covers the grid parts every prompt uses. [Part 2](/blog/layout-grid-types) is the catalog of layout types. This part covers what goes inside those layouts.
+
+## Quick jump
+
+- [Visual hierarchy](#visual-hierarchy): what leads, what follows, and the squint test.
+- [Size and scale](#size-and-scale): how big each role is.
+- [Weight and contrast](#weight-and-contrast): bold, color, and how to de-emphasize.
+- [Reading patterns](#reading-patterns): where eyes go first, and how to guide them.
+- [Grouping and white space](#grouping-and-white-space): proximity, containers, and breathing room.
+- [Alignment and rhythm](#alignment-and-rhythm): edges that line up and gaps that repeat.
+- [Spacing scale](#spacing-scale): a short list of allowed values.
+- [Inner and outer spacing](#inner-and-outer-spacing): padding, gaps, and three levels of distance.
+- [Density](#density): compact or comfortable.
+- [Common mistakes](#common-mistakes): problems you can name in a prompt.
+- [Prompt checklist](#prompt-checklist): what to include, and a starter prompt.
+
+## What looks wrong, and what to change
+
+Start from the symptom. Find the row that matches what you see.
+
+| What you see                              | What to change                                    | Say it like this                                                    |
+| ----------------------------------------- | ------------------------------------------------- | ------------------------------------------------------------------- |
+| Nothing stands out                        | [Size and weight](#size-and-scale) of one element | "Make the price the largest element on the card."                   |
+| Everything shouts                         | [De-emphasize](#weight-and-contrast) the rest     | "Use muted text for dates and hints. One accent color for the CTA." |
+| A label looks attached to the wrong field | [Proximity](#grouping-and-white-space)            | "Labels 4px above their field, 24px between fields."                |
+| The page feels cramped                    | [White space](#grouping-and-white-space)          | "Add 48px between sections and 24px between cards."                 |
+| Gaps look random                          | [Spacing scale](#spacing-scale)                   | "Use only 4, 8, 12, 16, 24, 32, 48, and 64px for spacing."          |
+| Rows are hard to scan                     | [Alignment](#alignment-and-rhythm)                | "Align all icons and titles to the same left edge."                 |
+| A table or list wastes screen space       | [Density](#density)                               | "Use compact 32px rows."                                            |
+| Visitors miss the key point in long text  | [Reading patterns](#reading-patterns)             | "Put the key point in the first two paragraphs, with headings."     |
+
+Each section below has the same parts: what it is, a demo, when to use it and when not to, real examples, key terms, and a prompt template. The demos use this site's colors. Measurements of real pages are from December 2026 at a 1280px wide window. Those pages can change later.
+
+## Visual hierarchy
+
+**What it is.** Visual hierarchy is the order in which people notice and read things. Nielsen Norman Group (NN/g) defines it as the principle that guides the eye through a design in the order of intended importance. You build it with size, weight, color, contrast, grouping, and position. This page covers all of them, one by one.
+
+<HierarchyDemo variant="hierarchy" />
+
+A quick way to check it is the **squint test**. Blur the screen, or squint, and see what still stands out. NN/g recommends this to reveal the real hierarchy and groupings, even when you cannot read the text. You can ask an AI tool to do the same by describing what it should see first, second, and third.
+
+**Use it when**
+
+- A screen has one clear job: a price card, a hero, a form, a dashboard summary.
+- You can finish the sentence "the user should notice \_\_\_ first".
+
+**Avoid it when**
+
+- Items are truly equal, such as a list of products. Equal treatment is the point there. Rank only the page around them.
+
+**Seen on**
+
+- [Apple iPhone](https://www.apple.com/iphone/): the page title is 80px and semibold, far larger than the 14 to 17px text around it, so nothing competes with it.
+- [NN/g: Visual Hierarchy in UX](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/): the article's own title is 40px bold above 14px body text.
+
+**Key terms**
+
+- **Visual hierarchy**: the order of attention. What you notice first, second, third.
+- **Focal point**: the one element that wins attention on a screen.
+- **Squint test**: blur the design and see what still stands out.
+- **Document hierarchy**: the heading levels in the HTML (h1, h2, h3). It is separate from how big things look. Keep heading levels semantic, and style by importance, not by level number. Refactoring UI has a chapter on separating the two.
+
+**Prompt template**
+
+```plain
+Design [component or screen] with a clear visual hierarchy.
+- First: [the one thing to notice, such as the price]. Second: [next thing]. Third: [supporting details].
+- Make the first item the largest element. Use no more than three text sizes in total.
+- Only one filled primary button. Secondary actions are text links.
+- Keep heading levels semantic (one h1, then h2 for sections), and style them by importance.
+- When done, describe what stands out most after squinting at the result. If it is not [the one thing], adjust.
+```
+
+## Size and scale
+
+**What it is.** Bigger elements attract attention, so size marks importance. NN/g's guideline is no more than three sizes: small, medium, and large. That is roughly title, subtitle, and body. It also suggests at most two large elements, so the large ones still stand out. This is a guideline for keeping rankings clear, not a hard limit.
+
+<HierarchyDemo variant="size" />
+
+**Use it when**
+
+- You need a title, a subtitle, and body text to read as three distinct levels.
+- A page feels flat, and the fix is one bigger element, not more decoration.
+
+**Avoid it when**
+
+- Neighbouring sizes differ by only a pixel or two. They look like a mistake, not a level.
+- You are tempted to make everything bigger. Then nothing leads.
+
+**Seen on**
+
+- [MDN: Basic concepts of grid layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): the article uses four text sizes in total: 40px title, 32px sections, 24px subsections, and 16px body. A clear scale, with one step more than NN/g's three.
+- [Linear](https://linear.app/): a 64px hero heading, 40 to 48px section headings, and 14px body text.
+
+**Key terms**
+
+- **Type scale**: a short list of font sizes, each with a job (title, subtitle, body, caption).
+- **Scale (as a principle)**: bigger means more important.
+- **Focal size**: the largest size on the screen, used once or twice.
+- **Caption**: small supporting text, such as a hint or a date.
+
+**Prompt template**
+
+```plain
+Use a type scale of three sizes for this [screen].
+- Title: 28px. Subtitle: 18px. Body: 15px. Captions: 13px, only for hints and dates.
+- The title is the largest element on the screen. No more than two elements use the large size.
+- Do not add other font sizes. If a new level is needed, tell me before adding it.
+```
+
+## Weight and contrast
+
+**What it is.** Weight is how heavy the text looks (regular, medium, bold). Contrast is how much an element differs from its surroundings in color and brightness. NN/g says it is not the color itself that creates hierarchy, but the contrast in value and saturation against the context. Bold stands out against regular. A bright color stands out against calm ones.
+
+The best-known trick is to **de-emphasize to emphasize**: instead of making the key thing louder, make the competing things quieter. Refactoring UI has a chapter on this idea.
+
+<HierarchyDemo variant="contrast" />
+
+**Use it when**
+
+- Dates, hints, and metadata compete with the main text. Make them muted.
+- One action should stand out. Give only that action the accent color.
+
+**Avoid it when**
+
+- The muted text becomes hard to read. Even secondary text must keep enough contrast.
+- Color is the only signal. NN/g warns that people with color blindness can miss differences that rely on color alone. Add size or weight too.
+
+NN/g also gives limits: no more than three contrast variations in a complex design, and for simple designs about two main and two secondary colors. "If everything is contrasted, then nothing stands out."
+
+**Contrast has numbers.** WCAG 2.2 level AA asks for a contrast ratio of at least 4.5:1 for normal text and at least 3:1 for large text, which means 18 point, or 14 point bold. Interface parts and icons that carry meaning need at least 3:1 against what is next to them.
+
+**Seen on**
+
+- [NN/g: Visual Hierarchy in UX](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/): headings are bold (700) and body text is regular (400). Body text reaches a 16:1 contrast ratio.
+- [Linear](https://linear.app/): the hero heading has about 18.7:1 contrast and secondary copy about 6:1. It is dimmer, but still above the 4.5:1 minimum.
+
+**Key terms**
+
+- **Weight**: how thick the strokes of the letters are. Regular is 400, bold is 700.
+- **Contrast ratio**: a number from 1:1 to 21:1 comparing the brightness of text and its background.
+- **Muted text**: a softer color for secondary information. Still readable.
+- **Accent color**: one bright color reserved for what matters most, such as the main action.
+- **Primary and secondary action**: the main button is filled. The other options are outlined or plain links.
+
+**Prompt template**
+
+```plain
+Style the text and actions on [screen] by role.
+- Titles: semibold, full contrast. Body: regular, full contrast. Secondary text (dates, hints): regular, muted color.
+- Every text color must reach at least 4.5:1 contrast against its background, and large text at least 3:1.
+- Use the accent color only for the single main action and for links.
+- Do not use color alone to show importance. Pair it with size or weight.
+- Use no more than three different contrast levels.
+```
+
+## Reading patterns
+
+**What it is.** People do not read a page evenly. NN/g's eyetracking research found several scanning patterns. The best known is the **F-pattern**: with a wall of text and no formatting, people look across the top, then down the left edge, reading the first words of lines. In left-to-right languages the left side gets more attention. In right-to-left languages the pattern is mirrored.
+
+The same research shows how to avoid it. NN/g says the F-pattern appears when text has little or no formatting, and the reader wants to be efficient. It is the default when nothing guides the eye. Good formatting prevents it. In the **layer-cake pattern** people scan the headings and subheadings, then read the text under the heading they want. NN/g calls it by far the most effective way to scan a page, other than reading almost every word.
+
+<HierarchyDemo variant="reading" />
+
+Apple's Human Interface Guidelines say it from the design side: people often start in reading order, from top to bottom and from the leading side to the trailing side, so put the most important items near the top and the leading side.
+
+You may also see a "Z-pattern" for simple pages in design blogs. It is not one of the patterns in NN/g's eyetracking articles, so treat it as a rule of thumb, not a finding.
+
+**Use it when**
+
+- The page has long text that people will scan, such as a landing page or a docs article.
+- You need the key point and the main action to be seen in the first screen.
+
+**Avoid it when**
+
+- The goal is deep reading. A long essay can stay as plain text, but still give it subheadings.
+- You plan to draw the page in an F shape. These patterns describe what people do on unformatted pages. They are not a layout to copy.
+
+NN/g's fixes for the F-pattern, in short: put the key points in the first two paragraphs, use headings and subheadings that look more important than body text, start headings with the most informative words, group small amounts of related content with a border or background, bold important phrases, use bullets and numbers for lists, and cut unnecessary content.
+
+**Seen on**
+
+- [NN/g: F-shaped pattern of reading](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/): the research write-up, with an eyetracking heatmap that combines gazes from more than 45 people.
+- [GitHub Docs: What is GitHub?](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git): a 40px title and 24px semibold section headings, which gives scanners clear layers to jump between.
+
+**Key terms**
+
+- **F-pattern**: heavy attention at the top and along the left edge, caused by unformatted text.
+- **Layer-cake pattern**: scanning headings and subheadings, which works when they are clear.
+- **Spotted pattern**: jumping between words that stand out, such as links, bold words, and lists.
+- **Reading order**: top to bottom, and start side to end side.
+- **Leading and trailing edge**: the start and end sides of a line. They flip in right-to-left languages, so they are better words than "left" and "right".
+- **Information-bearing words**: the first words of a heading that carry the meaning.
+
+**Prompt template**
+
+```plain
+Format [page or section] so it can be scanned.
+- Put the key point and the main action in the top start-side area of the first screen.
+- Break the text into sections with descriptive headings. Start each heading with the most informative words.
+- Keep paragraphs to three or four lines. Use bullets for lists and bold only the key phrases.
+- Group small sets of related content in a container with a subtle background.
+- Use "start" and "end" instead of left and right, so right-to-left languages work.
+```
+
+## Grouping and white space
+
+**What it is.** People read things that sit close together as related. This is the **proximity** principle. NN/g's example is heading spacing: the text under a heading should sit closer to that heading than to the previous section. Space inside a group is small. Space between groups is larger.
+
+The second tool is a **common region**: a border or a background that puts items in one box. NN/g says items inside a boundary are seen as a group. Material Design calls this explicit grouping, and proximity without lines implicit grouping.
+
+<HierarchyDemo variant="grouping" />
+
+**White space** (also called negative space) is the empty room around things. Carbon Design System says elements with more space around them tend to be seen as more important, and that top-level headings get more space than lower ones. It also says space can mark sections without lines or dividers. Refactoring UI advises starting with too much white space and removing it, rather than the reverse.
+
+**Use it when**
+
+- A form has labels and fields, or a card has a title, text, and action.
+- Sections feel mushed together. More space between groups separates them.
+- One element must stand out. Give it extra room.
+
+**Avoid it when**
+
+- You are adding boxes around everything. NN/g warns that overusing common regions creates clutter. Try space first.
+- You add so much space that related items no longer look connected.
+
+**Seen on**
+
+- [GitHub sign-in](https://github.com/login): a label sits 4px above its input. The gap to the next field is 16px, four times as big.
+- [Tailwind docs: Responsive design](https://tailwindcss.com/docs/responsive-design): section headings have 80px above and 24px below, so each heading hugs its own section.
+- [GitHub Docs: What is GitHub?](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git): section headings have 56px above and 16px below.
+- [NN/g: Visual Hierarchy in UX](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/): section headings have 48px above and 24px below.
+
+**Key terms**
+
+- **Proximity**: close items look related.
+- **Common region**: items in the same box look related.
+- **Similarity**: items that look alike and are spaced alike look related and equal in weight.
+- **Continuity**: items in a row or a column are read as one set, such as a row of chips.
+- **White space / negative space**: the empty room around elements. It is a design tool, not wasted room.
+- **Chunking**: breaking content into small groups that are easy to take in.
+
+**Prompt template**
+
+```plain
+Group the content in [component or page] using space first.
+- Inside a group (label to field, title to text): 4 to 8px.
+- Between groups (field to next field, card to card): 24px.
+- Between page sections: 64px. A heading sits closer to its own content than to the section above.
+- Use a border or a background only when a group must be clearly separate. No more than one level of nested boxes.
+- Give the main call to action extra surrounding space.
+```
+
+## Alignment and rhythm
+
+**What it is.** Alignment means elements share an edge, so the eye can run down it. Rhythm means the same gap repeats, so the eye can predict it. Material Design says leading elements such as thumbnails, avatars, and icons should always be aligned, and that consistent spacing between related elements makes them easier to navigate. It adds that cards should keep a steady horizontal gap even when their heights differ.
+
+<HierarchyDemo variant="rhythm" />
+
+**Use it when**
+
+- A list, a feed, or a settings page has repeated rows.
+- Cards in a row have different heights. Keep the gap between cards constant.
+
+**Avoid it when**
+
+- You break alignment for emphasis without a reason. A deliberate offset is fine. An accidental one looks like a bug.
+
+**Where it is documented**
+
+- [Material Design 3: Grids and spacing](https://m3.material.io/foundations/layout/understanding-layout/spacing): rhythm, similarity, and aligned leading elements.
+- [Carbon Design System: Spacing](https://carbondesignsystem.com/elements/spacing/overview/): elements arranged in the same spacing pattern are seen as related pieces of equal weight.
+
+**Key terms**
+
+- **Alignment**: sharing a left edge, a baseline, or a center line.
+- **Rhythm**: a repeating gap between items.
+- **Leading element**: the first item in a row, such as an icon or an avatar.
+- **Baseline**: the invisible line text sits on. Aligning to it lines up text of different sizes.
+- **Repetition**: using the same size, spacing, and style for the same kind of item.
+
+**Prompt template**
+
+```plain
+Align and space the rows in [list or feed].
+- All leading icons or avatars are the same size and share one left edge.
+- Titles and subtitles share one left edge, with a 12px gap after the icon.
+- The gap between rows is the same everywhere (16px). Cards in a row keep a 24px gap, even when their heights differ.
+- Items of the same kind use the same size, spacing, and style.
+```
+
+## Spacing scale
+
+**What it is.** A spacing scale is a short, fixed list of allowed distances. Every gap and padding picks from the list. That is what stops a page from looking random. Carbon's scale uses multiples of 2, 4, and 8: 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, and 160px. Material's density guide says to separate elements stacked inside a component in 4dp steps. Many teams call this the 4pt or 8pt system. Refactoring UI has a chapter named "Establish a spacing and sizing system", and Apple's guidelines ask for consistent spacing.
+
+<HierarchyDemo variant="scale" />
+
+Small values (4, 8, 12) fit inside components. Larger values (24, 32, 48, 64) fit between components and sections. A common habit, not a rule, is 16px for default padding, 24px between cards, and 48 to 64px between major sections.
+
+Carbon adds that spacing tokens are not responsive by themselves. At a smaller breakpoint you can step down the scale, for example from 16px to 8px, instead of inventing a new value.
+
+**Use it when**
+
+- Gaps and paddings across a page look slightly different from each other.
+- You want AI output to stay consistent from one component to the next.
+
+**Avoid it when**
+
+- You add scale steps for every special case. If many exceptions pile up, the scale is wrong, not the exceptions.
+- You use fractions, such as 13px or 0.7rem, to fix a spacing issue by eye.
+
+**Seen on**
+
+- [Carbon Design System: Spacing](https://carbondesignsystem.com/elements/spacing/overview/): the page follows its own scale. Of its paddings and gaps, 91% are multiples of 4px and 90% are multiples of 8px.
+- [MDN: Basic concepts of grid layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): 96% of paddings and gaps are multiples of 4px.
+- [GitHub Docs: What is GitHub?](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git): 85% are multiples of 8px.
+
+**Key terms**
+
+- **Spacing scale**: the allowed spacing values, such as 4, 8, 12, 16, 24, 32, 48, 64.
+- **4pt / 8pt system**: a scale built from multiples of 4 (or 8). Everything lands on a regular grid.
+- **Spacing token**: a named value on the scale, for example "space-4 means 16px". Using tokens lets you change the scale in one place.
+- **Baseline unit**: the smallest step. Usually 4px.
+- **Breakpoint step-down**: using a smaller scale value on small screens.
+
+**Prompt template**
+
+```plain
+Use this spacing scale for all gaps and padding: 4, 8, 12, 16, 24, 32, 48, 64px.
+- Do not use any other spacing values. If you need one, ask me.
+- Defaults: 16px padding inside cards, 24px between cards, 48px between page sections.
+- On mobile, step down one value on the scale (for example 48px becomes 32px). Do not invent fractions.
+- Define the scale as design tokens once and reuse them everywhere.
+```
+
+## Inner and outer spacing
+
+**What it is.** Inner spacing is **padding**: the room between a box's edge and its content. Outer spacing is the room around a box. When boxes sit in a row or a grid, that is the **gap** between them. A third kind is the space between text lines and paragraphs.
+
+The rule that makes cards look right: space inside a box is smaller than the space between boxes. Then each box reads as one unit. The same idea works at three levels: within a group is smallest, between groups is larger, and between sections is largest.
+
+<HierarchyDemo variant="inner-outer" />
+
+| Level                   | Typical value | Example                                 |
+| ----------------------- | ------------- | --------------------------------------- |
+| Within a group          | 4 to 8px      | A label and its field                   |
+| Between groups or cards | 16 to 24px    | Two fields, two cards                   |
+| Between sections        | 48 to 64px    | The pricing section and the FAQ section |
+
+The table shows common habits, not standards. Your scale may differ.
+
+Carbon's Stack component shows a clean way to own this. Components do not use margins. The parent decides the distance between its children. In a prompt, that means: "spacing between siblings comes from the parent's gap".
+
+**Use it when**
+
+- Cards look like they touch, or look like they belong to the wrong neighbor.
+- Text feels tight. WCAG says users can override text spacing, and your layout should not break.
+
+**Avoid it when**
+
+- You solve a spacing problem by adding margins to a child. Fix the parent's gap instead.
+- Boxes have fixed heights that clip text. Text gets cut off when a user sets larger text spacing.
+
+**Documented in**
+
+- [Carbon Design System: Spacing](https://carbondesignsystem.com/elements/spacing/overview/): tokens work inside components and between components, and the Stack component sets the distance between children.
+- [WCAG 2.2: Text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html): nothing may be lost when a user sets line height to 1.5 times the font size, paragraph spacing to 2 times, letter spacing to 0.12 times, and word spacing to 0.16 times.
+
+**Key terms**
+
+- **Padding**: space inside a box, between its edge and its content.
+- **Margin**: space outside a box, between it and its neighbors.
+- **Gap**: space between children of a flex or grid container, set on the parent.
+- **Stack**: a container that spaces its children evenly, in a column or a row.
+- **Line height**: the space between lines of text, as a multiple of the font size.
+- **Text spacing override**: a user's own setting for line, paragraph, letter, and word spacing.
+
+**Prompt template**
+
+```plain
+Set spacing for [card grid or page].
+- Padding inside a card: 16px. Gap between cards: 24px. The gap is always larger than the padding.
+- Spacing between siblings comes from the parent's gap. Do not add margins to children.
+- Section spacing: 64px on desktop, 40px on mobile.
+- Use line height 1.5 for body text. Do not give text containers a fixed height, so larger text spacing does not clip.
+```
+
+## Density
+
+**What it is.** Density is how much information fits in a given area. A compact layout has less space between items and shows more on screen. A comfortable layout has more space and bigger targets. Material says denser layouts can feel more serious and focused, and more spacious ones calm and open.
+
+<HierarchyDemo variant="density" />
+
+Carbon lists five table row sizes: 24px (extra small), 32px (small), 40px (medium, the default), 48px (large), and 64px (extra large). It describes the small size as compact with reduced height but comfortable readability, the large size as spacious with easier interaction, and the extra large size as supporting easier scanning and rows with multiple lines.
+
+Material's older density guide gives the reasoning. Dense UIs help people scan, compare, and see more at once, so they suit data tables, lists, and long forms. They do not suit focused tasks such as date pickers, or alerts and dialogs, which need to stand out. Dense components also need larger margins and gutters around them, so groups stay distinct.
+
+Density has a cost for touch and pointer users. WCAG 2.2 asks for pointer targets of at least 24 by 24 CSS pixels, unless there is enough spacing around smaller ones. Material's default is a 48 by 48 dp touch target, with at least 8 dp between targets, and it says users should opt in to higher density.
+
+**Use it when**
+
+- Power users scan large tables, inboxes, or logs, and want more rows per screen.
+- You can offer a switch between compact and comfortable.
+
+**Avoid it when**
+
+- The main device is a phone, or the task is a single focused action.
+- Targets would shrink below 24px with little spacing around them.
+
+**Documented in**
+
+- [Carbon Design System: Data table](https://carbondesignsystem.com/components/data-table/usage/): five row sizes from 24 to 64px, each with a use case, and "use consistent component sizes throughout a layout".
+- [Material Design 2: Applying density](https://m2.material.io/design/layout/applying-density.html): when to apply density, when not to, and the touch target limits.
+- [Material Design: Using Material Density on the Web](https://m3.material.io/blog/material-density-web): three levels (default, comfortable, compact), and touch targets stay at least 48px at any density.
+
+**Key terms**
+
+- **Density**: how much content fits in an area.
+- **Compact / default / comfortable**: three common density levels.
+- **Row height**: the height of one row in a list or table. Carbon's sizes run from 24 to 64px.
+- **Touch target**: the area that responds to a tap or click. It can be bigger than the visible element.
+- **Opt-in density**: a user setting that turns on the compact mode, instead of it being the default.
+
+**Prompt template**
+
+```plain
+Build [table or list] with a density setting.
+- Default: 40px rows. Compact: 32px rows. Comfortable: 48px rows. Let the user switch, and remember the choice.
+- Row padding stays the same in every mode. Only the row height changes.
+- Every clickable target is at least 24 by 24px, and at least 44px on touch devices.
+- Keep header height equal to row height. Do not use compact mode for dialogs, pickers, or alerts.
+```
+
+## Common mistakes
+
+Each row is a problem you can name in a prompt.
+
+| Mistake                                | Why it hurts                                            | Fix, in words an AI tool understands                                          |
+| -------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Everything is bold, large, or colorful | If everything is contrasted, nothing stands out (NN/g)  | "No more than three text sizes and three contrast levels."                    |
+| Too many large elements                | The large ones stop leading                             | "At most two elements use the large size."                                    |
+| Pale grey secondary text               | Fails the 4.5:1 minimum, and some people cannot read it | "Secondary text keeps at least 4.5:1 contrast."                               |
+| Color is the only signal               | People with color blindness can miss it                 | "Add size or weight, not color alone."                                        |
+| Same spacing everywhere                | Groups are ambiguous                                    | "Closer inside a group (8px) than between groups (24px)."                     |
+| Random spacing values                  | The page feels unplanned                                | "Use only values from this scale: 4, 8, 12, 16, 24, 32, 48, 64px."            |
+| A border around everything             | Clutter. Common regions work best when used with care   | "Group with space first. Add a container only when a group must stand apart." |
+| Margins on children                    | Spacing changes with where a component is placed        | "The parent sets the gap between children."                                   |
+| Tiny targets for density               | Hard to tap or click                                    | "Targets at least 24 by 24px, and 44px on touch."                             |
+| Fixed-height text boxes                | Text is clipped when users enlarge text spacing         | "No fixed heights on text containers."                                        |
+| Shrinking all spacing on mobile        | Groups blur together                                    | "Step down one value on the scale, and keep the ratios."                      |
+
+## Prompt checklist
+
+Use this list for any screen. You do not need every line every time.
+
+- **Priority.** Name the first, second, and third thing to notice.
+- **Type scale.** Give sizes for title, subtitle, body, and caption. No more than three sizes.
+- **Weight and color.** Say which text is full contrast and which is muted. Name the one accent.
+- **Grouping.** Give the gap inside a group, between groups, and between sections.
+- **Spacing scale.** List the allowed values, and say "no other values".
+- **Alignment.** Say which edges line up, and that gaps repeat.
+- **Density.** Say compact, default, or comfortable, with a row height.
+- **Reading.** Put the key point and the main action in the first screen, at the start side.
+- **Checks.** Contrast at least 4.5:1, targets at least 24px, no fixed text heights.
+
+**Starter prompt**
+
+```plain
+Build [screen] in [stack]. Use the existing design tokens and add no new dependencies.
+
+Hierarchy
+- First: [key element]. Second: [next]. Third: [details].
+- Three text sizes: [title], [body], [caption]. At most two large elements.
+- Titles semibold, body regular. Secondary text uses the muted color. The accent color is only for the main action and links.
+
+Spacing
+- Allowed spacing values: 4, 8, 12, 16, 24, 32, 48, 64px. No other values.
+- Within a group: 4 to 8px. Between groups: 24px. Between sections: 64px (40px on mobile).
+- The parent sets the gap between children. Padding inside a card is smaller than the gap between cards.
+- Leading icons and titles share one left edge. Gaps repeat.
+
+Accessibility
+- Text contrast at least 4.5:1, large text 3:1. Do not rely on color alone.
+- Targets at least 24 by 24px. No fixed heights on text containers.
+
+When done, tell me what stands out first, second, and third in the result. Fix it if that is not my order.
+```
+
+**Prompt to review an existing screen**
+
+```plain
+Review [screen or screenshot] for visual hierarchy and spacing.
+- List what stands out first, second, and third. Compare it to my order: [order].
+- Flag any spacing value that is not on this scale: 4, 8, 12, 16, 24, 32, 48, 64px.
+- Flag groups where the gap inside is not smaller than the gap between groups.
+- Flag text below 4.5:1 contrast, and targets below 24px.
+- Propose the smallest changes that fix each issue. Do not redesign the screen.
+```
+
+## References
+
+- [NN/g: Visual Hierarchy in UX: Definition](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/)
+- [NN/g: 5 Principles of Visual Design in UX](https://www.nngroup.com/articles/principles-visual-design/)
+- [NN/g: The Gestalt Principle of Proximity](https://www.nngroup.com/articles/gestalt-proximity/)
+- [NN/g: Common Region in UX](https://www.nngroup.com/articles/common-region/)
+- [NN/g: F-Shaped Pattern of Reading on the Web: Misunderstood, But Still Relevant](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/)
+- [NN/g: F-Shaped Pattern for Reading Web Content (original 2006 research)](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/)
+- [NN/g: Text Scanning Patterns: Eyetracking Evidence](https://www.nngroup.com/articles/text-scanning-patterns-eyetracking/)
+- [Carbon Design System: Spacing](https://carbondesignsystem.com/elements/spacing/overview/)
+- [Carbon Design System: Data table usage](https://carbondesignsystem.com/components/data-table/usage/)
+- [Material Design 3: Grids and spacing](https://m3.material.io/foundations/layout/understanding-layout/spacing)
+- [Material Design: Using Material Density on the Web](https://m3.material.io/blog/material-density-web)
+- [Material Design 2: Applying density](https://m2.material.io/design/layout/applying-density.html)
+- [Apple Human Interface Guidelines: Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
+- [Refactoring UI](https://refactoringui.com/): chapters on hierarchy, white space, and spacing systems
+- [WCAG 2.2: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- [WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+- [WCAG 2.2: Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
+- [WCAG 2.2: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+- [web.dev: Typography](https://web.dev/learn/design/typography)

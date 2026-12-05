@@ -1,0 +1,272 @@
+---
+title: "Grid Basics: The Words to Use When You Ask AI for a Layout"
+description: "Columns, gutters, margins, spans, breakpoints, and containers, explained in plain words, with the exact terms and prompt templates that get an AI tool to build the layout you have in mind."
+date: "2026-12-05"
+tags: ["css", "tailwind", "layout"]
+featured: false
+draft: false
+series: "ui-layout"
+part: 1
+---
+
+AI tools write CSS well. What they cannot guess is the layout in your head. If you ask for "a nice grid", you get a default. If you ask for "a 12-column grid, 24px gutters, the sidebar spans 3 columns, and it stacks below 768px", you get your layout.
+
+This page gives you those words. It is part 1 of **UI Layout, Explained**, a reference for choosing a layout and describing it to an AI tool. [Part 2](/blog/layout-grid-types) is the catalog of layout types: card, bento, masonry, and more.
+
+## What you will get
+
+- The parts of a layout grid, and the exact word for each one.
+- How to describe width (spans) and change (breakpoints) without writing CSS.
+- When a layout should follow the screen and when it should follow its container.
+- A checklist of what to put in any layout prompt, and a starter prompt you can copy.
+
+Every concept below uses the same format: what it is, when it matters, real examples, the terms an AI tool understands, and a prompt template.
+
+## Try a grid
+
+Change the column count, the gutter, and how many columns the first item covers. The sentence under the grid is a prompt phrase. It describes exactly what you see, in words an AI tool understands.
+
+<LayoutDemo />
+
+## Grid anatomy at a glance
+
+A **layout grid** is a set of columns, gutters, and margins that every element on the page lines up with. Nielsen Norman Group and Material Design both define it with those three parts. The table is the short version of this page.
+
+| Term       | What it means                                                      | Say it like this                     |
+| ---------- | ------------------------------------------------------------------ | ------------------------------------ |
+| Column     | A vertical strip where content sits                                | "a 12-column grid"                   |
+| Gutter     | The empty space between columns (in CSS: `gap`)                    | "24px gutters"                       |
+| Margin     | The space between the content and the edge of the screen           | "16px page margins on mobile"        |
+| Span       | How many columns one item covers                                   | "the sidebar spans 3 columns"        |
+| Breakpoint | A screen width where the layout changes                            | "from 1024px, switch to 12 columns"  |
+| Container  | The box a component sits in, which may be narrower than the screen | "respond to the container width"     |
+| Max width  | The widest the content area can grow on large screens              | "content max width 1200px, centered" |
+
+## Columns
+
+**What it is.** A column is a vertical strip of the grid. You place content in columns, and edges line up with column lines. The number of columns usually changes with the screen size. Nielsen Norman Group gives 4 columns on mobile and 12 on desktop as a typical example.
+
+**Use more columns when** a page has many blocks of different widths, such as a marketing page or a dashboard. More columns give you more width choices.
+
+**Use fewer columns when** the page is mostly one reading column, or the screen is narrow. A blog article does not need 12 columns on a phone.
+
+**Key terms**
+
+- **Column count**: how many columns the grid has at a given width.
+- **Track**: the CSS name for one column (or row) of a grid.
+- **`fr`**: a fraction of the leftover space in the grid. `1fr 2fr` gives the second column twice the share of the first.
+- **Equal-width columns**: columns that stay the same width even when one holds a long word or a wide image. In CSS this is `minmax(0, 1fr)`. Tailwind's `grid-cols-*` already works this way.
+
+**Prompt template**
+
+```plain
+Use a column grid: 4 columns on mobile, 8 columns from 768px, and 12 columns from 1024px. Keep columns equal width, even when content is long (minmax(0, 1fr)).
+```
+
+## Gutters
+
+**What it is.** A gutter is the empty space between two columns. Content never sits inside a gutter. In CSS, the gutter is the grid's `gap`.
+
+**Use it well by** keeping gutters on an 8px scale (8, 16, 24, 32), which Nielsen Norman Group recommends. Make gutters a bit wider on larger screens. Material Design 2, for example, uses 16dp gutters on a 360dp phone and 24dp on a 600dp tablet.
+
+**Avoid** gutters as wide as the columns, which Material Design 2 warns against. Also avoid mixing many different gaps on one page. The page starts to look uneven.
+
+**Key terms**
+
+- **Gap**: the CSS property for gutters. One value sets both directions.
+- **Column gap / row gap**: separate horizontal and vertical gutters.
+- **8px scale**: spacing values that are multiples of 8.
+
+**Prompt template**
+
+```plain
+Gutters: 16px on mobile, 24px from 768px. Use the same value for the row gap and the column gap. Keep all spacing on an 8px scale.
+```
+
+## Margins
+
+**What it is.** A page margin is the space between the content and the left and right edges of the screen. It is not the same as a gutter. A gutter is between columns. A margin is around the whole grid.
+
+**Use it to** keep content away from the screen edge on phones, and to stop lines from getting too long on wide screens. On a large screen, you usually set a **max width** and center the content, so the margins grow instead of the content. Material Design 2 uses a 16dp margin below 600dp and 32dp up to 904dp.
+
+**Avoid** putting the page margin into the grid `gap`. The outer edge then has no space, or too much, depending on the layout.
+
+**Key terms**
+
+- **Margin (page margin)**: the outer space at the left and right of the page.
+- **Padding**: space inside an element, between its border and its content.
+- **Max width**: the widest the content can grow before it stops and centers.
+- **Safe area**: the part of a phone screen that the notch, rounded corners, or system bars do not cover (Apple's term).
+
+**Prompt template**
+
+```plain
+Page margins: 16px on mobile and 32px from 768px. The content area has a max width of 1200px and is centered. Respect the safe area on phones with a notch.
+```
+
+## The 12-column convention
+
+**What it is.** Many layouts use 12 columns on desktop because 12 divides evenly into halves, thirds, quarters, and sixths. It is a **convention**, not a CSS rule. Nielsen Norman Group calls a 12-column grid at desktop size "generally flexible enough for most design needs". Material Design 2 uses 4, 8, and 12 columns by breakpoint. IBM Carbon uses **16** columns on large screens, which shows that 12 is a choice, not a law.
+
+**Use 12 columns when** a page needs many width combinations: 6 + 6, 4 + 4 + 4, 8 + 4, 3 + 9.
+
+**Use another count when** your design system already has one, or the content is simple. Two equal columns do not need a 12-column system.
+
+**Seen on**
+
+- [Vercel home page](https://vercel.com/): its markup uses 12-column utilities, growing from 4 to 6, 8, and 12 columns as the screen widens.
+- [Apple iPhone Air](https://www.apple.com/iphone-air/): sections sit in Apple's 12-column wrappers.
+- This blog: from the `lg` breakpoint, an article uses 8 of 12 columns and the table of contents uses 4.
+
+**Key terms**
+
+- **12-column grid**: the common desktop column count.
+- **Offset**: empty columns before an item, used to push it right or center it.
+- **Full width / full bleed**: an item that covers every column (full width) or the whole screen edge to edge (full bleed).
+
+**Prompt template**
+
+```plain
+Desktop (1024px and up): 12-column grid with 24px gutters. Hero text spans 7 columns, hero image spans 5 columns. Below that, three feature blocks span 4 columns each. Tablet: 8 columns. Mobile: 4 columns, every block spans all 4.
+```
+
+## Spans
+
+**What it is.** A span is how many columns an item covers. On a 12-column grid, "span 6" is half the width and "span 4" is a third. An item can also span rows. The covered area is always a rectangle.
+
+**Use spans to** describe width in your prompt. "The sidebar spans 3 columns" is clearer than "the sidebar is 280px wide", because it stays correct when the screen changes.
+
+**Avoid** a span larger than the column count at that width. If the grid has 4 columns on mobile, "span 6" has no meaning there. Give a span for each breakpoint.
+
+**Seen on**
+
+- [BBC home page](https://www.bbc.com/): stories span different numbers of columns (for example 16, 12, and 8) on one wide grid.
+- This blog: the article spans 8 columns and the table of contents spans 4.
+
+**Key terms**
+
+- **Span**: the number of columns (or rows) an item covers.
+- **Column start / column end**: the grid lines where an item begins and ends.
+- **Row span**: how many rows an item covers, for example a tile that is two rows tall.
+- **Grid area**: the rectangle an item covers.
+
+**Prompt template**
+
+```plain
+Desktop: main content spans 8 of 12 columns, the sidebar spans 4. Mobile: both span the full width, and the sidebar moves below the main content.
+```
+
+## Breakpoints
+
+**What it is.** A breakpoint is a screen width where the layout changes, for example from one column to two. Tailwind's default breakpoints are 640px (`sm`), 768px (`md`), 1024px (`lg`), 1280px (`xl`), and 1536px (`2xl`).
+
+**Use it well by** working **mobile first**: describe the phone layout, then say what changes at each larger width. Tailwind is mobile first by default. Name breakpoints by width, not by device. Apple's design guidelines say to base a layout on the space available, not on the device type.
+
+**Avoid** a layout that only works at one size. WCAG, the main web accessibility standard, asks that content still works at 320px wide without scrolling in two directions. That rule is called **reflow**.
+
+**Key terms**
+
+- **Breakpoint**: the width where the layout changes.
+- **Mobile first**: base styles for small screens, then changes at `min-width` breakpoints.
+- **Stack**: place items one under another instead of side by side.
+- **Reflow**: content fits a 320px-wide screen without horizontal scrolling.
+- **Media query**: the CSS rule that checks the screen (viewport) size.
+
+**Prompt template**
+
+```plain
+Mobile first. Below 768px: one column, cards stacked. From 768px: two columns. From 1024px: three columns. Use the Tailwind breakpoints md and lg. No horizontal scrolling at 320px wide.
+```
+
+## Container or viewport
+
+**What it is.** The **viewport** is the visible part of the browser window. The **container** is the box a component sits in. A media query reacts to the viewport. A container query reacts to the container. A grid's columns are always sized from their container, which is often narrower than the screen.
+
+**Use container queries when** the same component appears in places of different width, such as a card list in the main column and in a sidebar. web.dev recommends media queries for the page layout and container queries for components.
+
+**Use media queries when** you lay out the whole page: the header, the main area, and the sidebars.
+
+**Seen on**
+
+- [Vercel templates gallery](https://vercel.com/templates): the card list uses container-query classes (`@md:grid-cols-2 @4xl:grid-cols-3`), so it reacts to its own width.
+- [Vercel home page](https://vercel.com/): page sections use viewport breakpoints (`md:`, `lg:`, `xl:`).
+
+**Key terms**
+
+- **Viewport**: the visible area of the browser window.
+- **Container query**: a CSS rule that checks the width of a parent element.
+- **Container width**: how wide the component's box is, not the screen.
+
+**Prompt template**
+
+```plain
+Make the card list respond to its container width, not the viewport (use container queries). 1 column when the container is under 448px, 2 columns from 448px, 3 columns from 896px.
+```
+
+## Prompt checklist for any layout
+
+A good layout prompt answers these questions. Skip the ones that do not apply. Part 2 adds the details for each layout type.
+
+- **Layout type**: column, card, modular, hierarchical, bento, masonry, or holy grail. See [Grid layout types](/blog/layout-grid-types).
+- **Columns**: how many at each breakpoint.
+- **Gutters and margins**: the gap between columns and the space at the page edges, per breakpoint.
+- **Max width**: how wide the content can grow, and whether it is centered.
+- **Spans**: how many columns (and rows) each important item covers.
+- **Breakpoints**: the widths in px, and what changes at each one.
+- **Viewport or container**: what the layout should respond to.
+- **Mobile order**: what comes first when items stack. Keep the visual order the same as the order in the HTML, so keyboard and screen reader users get the same order (MDN's grid accessibility guide).
+- **Fixed sizes**: aspect ratios and minimum heights, so the page does not jump while it loads.
+- **Stack and tokens**: the framework, CSS approach, and design tokens to use, and "no new dependencies".
+- **Accessibility**: semantic HTML landmarks (`header`, `nav`, `main`, `aside`, `footer`) and visible focus styles.
+
+## Starter prompt
+
+Copy this, replace the parts in brackets, and delete lines you do not need.
+
+```plain
+Build [the section or page] with a [layout type] layout.
+
+Grid
+- Mobile (default): [4] columns, [16px] gutters, [16px] page margins.
+- From [768px]: [8] columns, [24px] gutters, [32px] margins.
+- From [1024px]: [12] columns, [24px] gutters, max width [1200px], centered.
+
+Items
+- [Item A] spans [8] columns on desktop, full width on mobile.
+- [Item B] spans [4] columns on desktop and moves below [Item A] on mobile.
+
+Behavior
+- Respond to the [viewport / container] width.
+- Keep the HTML order the same as the visual order.
+- Reserve space for images with a fixed aspect ratio of [16:9].
+- No horizontal scrolling at 320px wide.
+
+Stack
+- [Next.js + Tailwind CSS]. Use the existing design tokens.
+- Semantic HTML and visible focus styles. No new dependencies.
+```
+
+## Recap
+
+- A layout grid is columns, gutters, and margins. Gutters sit between columns. Margins sit around the whole grid.
+- Describe width with **spans**, not pixels: "spans 8 of 12 columns".
+- Describe change with **breakpoints**, mobile first: "from 1024px, 12 columns".
+- 12 columns is a common convention, not a rule.
+- Components can respond to their **container**; pages respond to the **viewport**.
+- Use the checklist above so the AI tool does not have to guess.
+
+Next: [Grid layout types](/blog/layout-grid-types), with a demo, real examples, and a prompt for each type.
+
+## References
+
+- [Nielsen Norman Group: Using Grids in Interface Designs](https://www.nngroup.com/articles/using-grids-in-interface-designs/)
+- [Material Design 2: Responsive layout grid](https://m2.material.io/design/layout/responsive-layout-grid.html)
+- [IBM Carbon: 2x Grid](https://www.carbondesignsystem.com/elements/2x-grid/overview/)
+- [Apple Human Interface Guidelines: Layout](https://developer.apple.com/design/human-interface-guidelines/layout)
+- [MDN: Basic concepts of grid layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts)
+- [MDN: Grid layout and accessibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Accessibility)
+- [MDN: Container size and style queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_size_and_style_queries)
+- [web.dev: Learn CSS Grid](https://web.dev/learn/css/grid)
+- [web.dev: Micro layouts](https://web.dev/learn/design/micro-layouts)
+- [Tailwind CSS: Responsive design](https://tailwindcss.com/docs/responsive-design)
+- [W3C: Understanding WCAG 2.2 Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)

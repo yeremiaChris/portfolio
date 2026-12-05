@@ -1,0 +1,367 @@
+---
+title: "Grid Layout Types: Which One to Pick and How to Ask AI for It"
+description: "A reference for seven grid layout types (column, card, modular, hierarchical, bento, masonry, and holy grail), each with a live demo, when to use it, real examples, key terms, and a copyable prompt."
+date: "2026-12-05"
+tags: ["css", "tailwind", "layout"]
+featured: false
+draft: false
+series: "ui-layout"
+part: 2
+---
+
+You know the section you want to build, but not its name. Without the name, it is hard to ask an AI tool for it, and hard to search for it. This page is the catalog: seven grid layout types, what each one is for, and the words that make an AI tool build it correctly.
+
+This is part 2 of **UI Layout, Explained**. [Part 1](/blog/layout-grid-basics) covers the grid parts every prompt uses: columns, gutters, margins, spans, and breakpoints.
+
+## Quick jump
+
+- [Column grid](#column-grid): page sections aligned to shared columns.
+- [Card grid](#card-grid): many similar items in equal cards.
+- [Modular grid](#modular-grid): equal modules in rows and columns.
+- [Hierarchical grid](#hierarchical-grid): the most important item gets the most space.
+- [Bento grid](#bento-grid): a few features in tiles of different sizes.
+- [Masonry](#masonry-grid-lanes): items of different heights packed into columns.
+- [Holy grail layout](#holy-grail-layout): header, footer, main content, and sidebars.
+
+## Which layout should you pick
+
+Start from the content, not from the look. Find the row that matches what you need.
+
+| If you need to…                                             | Pick                                    | On mobile it usually…                     |
+| ----------------------------------------------------------- | --------------------------------------- | ----------------------------------------- |
+| Align page sections to one shared structure                 | [Column grid](#column-grid)             | Drops to 4 columns, blocks stack          |
+| Show many items of the same kind                            | [Card grid](#card-grid)                 | Shows 1 or 2 cards per row                |
+| Keep a strict rhythm of rows and columns, like a dashboard  | [Modular grid](#modular-grid)           | Shows 2 modules per row                   |
+| Make one story clearly more important than the rest         | [Hierarchical grid](#hierarchical-grid) | Puts the lead item first, then the rest   |
+| Present 4 to 8 features at different sizes                  | [Bento grid](#bento-grid)               | Becomes 1 or 2 columns, in priority order |
+| Show items with very different heights, order not important | [Masonry](#masonry-grid-lanes)          | Packs into 2 columns                      |
+| Frame a whole page with navigation and sidebars             | [Holy grail layout](#holy-grail-layout) | Stacks, or moves sidebars into a menu     |
+
+Real pages mix these. A docs site can use a holy grail frame, a column grid inside the main area, and a bento section on its home page. Describe each region with its own type.
+
+Each section below has the same parts: what the layout is, a demo, when to use it and when not to, real examples, key terms, and a prompt template. The demos use this site's colors. The examples are links to public pages, checked in December 2026. Those pages can change later.
+
+## Column grid
+
+**What it is.** A column grid divides the page into vertical columns, and every block starts and ends on a column line. It is the base layout behind most marketing and content pages. Nielsen Norman Group lists it as one of the three common interface grids.
+
+<LayoutTypeDemo variant="column" />
+
+**Use it when**
+
+- A page has sections with blocks of different widths, such as a hero, feature rows, and a footer.
+- Several sections should line up with each other from top to bottom.
+- You want one structure that works from mobile (4 columns) to desktop (12 columns).
+
+**Avoid it when**
+
+- The page is one reading column, such as an article. A max width is enough.
+- You are listing many items of the same kind. A card grid is simpler to describe.
+
+**Seen on**
+
+- [Vercel home page](https://vercel.com/): sections are built on a 12-column grid that grows from 4 to 12 columns.
+- [Apple iPhone Air](https://www.apple.com/iphone-air/): content sits in Apple's 12-column wrappers.
+
+**Key terms**
+
+- **Column grid**: a grid of vertical columns that blocks align to.
+- **Span**: how many columns a block covers, for example "span 7 of 12".
+- **Offset**: empty columns before a block.
+- **Full bleed**: a block that runs from screen edge to screen edge, outside the margins.
+
+**Prompt template**
+
+```plain
+Build this section on a column grid.
+- Desktop (1024px+): 12 columns, 24px gutters, max width 1200px. Headline and intro span 7 columns, the image spans 5. Below, three feature blocks span 4 columns each.
+- Tablet (768px+): 8 columns. Headline spans 8, image spans 8.
+- Mobile: 4 columns, every block spans all 4, in source order.
+```
+
+## Card grid
+
+**What it is.** A card grid shows many similar items as equal cards in rows. The number of columns comes from the space available, so it often needs no breakpoints at all. MDN uses a product listing as its example of this pattern.
+
+<LayoutTypeDemo variant="card" />
+
+**Use it when**
+
+- You list items of the same kind: products, templates, blog posts, team members.
+- Items have the same structure: image, title, short text, action.
+- The list length changes, for example from a database or a CMS.
+
+**Avoid it when**
+
+- One item matters much more than the others. Use a [hierarchical grid](#hierarchical-grid) or a [bento grid](#bento-grid).
+- Items have very different heights, such as photos in many shapes. Consider [masonry](#masonry-grid-lanes).
+- Users must compare many details side by side. A table is easier to scan.
+
+**Seen on**
+
+- [Vercel templates](https://vercel.com/templates): a gallery of equal template cards in 1, 2, then 3 columns.
+- [Notion templates](https://www.notion.com/templates): marketplace cards placed on a shared grid.
+- [Apple iPhone line-up](https://www.apple.com/iphone/): repeated product tiles with the same structure.
+
+**Key terms**
+
+- **Auto-fill / auto-fit**: let the browser fit as many columns as there is room for.
+- **Minimum card width**: the narrowest a card can get before the grid drops a column.
+- **Equal-height cards**: every card in a row has the same height, with the action pinned to the bottom.
+- **Aspect ratio**: a fixed shape for the card image, such as 16:9, so the page does not jump while images load.
+- **Dense packing**: lets the browser fill holes by moving items. Avoid it for ordered lists, because the visual order stops matching the keyboard order (MDN).
+
+**Prompt template**
+
+```plain
+Build a responsive card grid for [items].
+- Columns: as many as fit, each card at least 240px wide (repeat(auto-fill, minmax(240px, 1fr))), 24px gap.
+- Card: 16:9 image, title, two lines of text, action link at the bottom. All cards in a row have equal height.
+- Use a semantic list (ul/li). Keep the source order.
+- Empty state: a short message and a link to [action].
+```
+
+## Modular grid
+
+**What it is.** A modular grid adds rows of fixed height to a column grid. Where columns and rows cross, they form equal **modules**, and every block fills one or more whole modules. Nielsen Norman Group recommends it for e-commerce and listing pages, where a repeated rhythm helps browsing.
+
+<LayoutTypeDemo variant="modular" />
+
+**Use it when**
+
+- You build a dashboard of widgets that should line up in both directions.
+- A catalog or gallery needs a strict, repeated rhythm.
+- Blocks come in a few fixed sizes, such as 1 × 1 and 2 × 1 modules.
+
+**Avoid it when**
+
+- Content length is unpredictable. Long text will overflow a fixed-height module.
+- Every block is the same size anyway. A card grid is simpler.
+
+**Seen on**
+
+- [Notion templates](https://www.notion.com/templates): repeated template modules on one multi-column grid.
+- [Vercel templates](https://vercel.com/templates): equal template modules in rows.
+
+**Key terms**
+
+- **Module**: one cell where a column and a row cross.
+- **Row height**: the fixed height of every row (in CSS: `grid-auto-rows`).
+- **2 × 1 module**: a block two modules wide and one module tall.
+- **Rhythm**: the repeated, predictable spacing of rows and columns.
+
+**Prompt template**
+
+```plain
+Build a dashboard on a modular grid.
+- 4 columns on desktop, 2 on mobile. Every row is 88px tall, 16px gap.
+- Widgets: Revenue (2 × 1 modules), Orders, Refunds, Visitors, Sign-ups (1 × 1 each), Top pages (2 × 1).
+- Content must fit inside its module. Truncate long text with an ellipsis instead of growing the row.
+```
+
+## Hierarchical grid
+
+**What it is.** A hierarchical grid gives space by importance. The most important item takes the largest area, and smaller items share the rest. Nielsen Norman Group uses this name for the classic news home page.
+
+<LayoutTypeDemo variant="hierarchical" />
+
+**Use it when**
+
+- One item is clearly the most important, such as a lead news story or a featured post.
+- The page is editorial: news, magazines, blogs with a featured article.
+
+**Avoid it when**
+
+- All items matter equally. Use a card grid.
+- You cannot decide what is most important. The layout will look random.
+
+**Seen on**
+
+- [BBC home page](https://www.bbc.com/): stories span different numbers of columns on one wide grid, so some stories get much more space than others.
+
+**Key terms**
+
+- **Lead item**: the most important block, given the largest area.
+- **Visual hierarchy**: the order in which the eye notices things, set by size, position, and contrast.
+- **Row span**: how many rows a block covers, for example a lead story two rows tall.
+- **Priority order**: the order items appear in when the layout stacks on mobile.
+
+**Prompt template**
+
+```plain
+Build a news-style hierarchical grid.
+- Desktop: 6 columns. The lead story spans 4 columns and 2 rows. Two secondary stories span 2 columns each, beside the lead. Three briefs span 2 columns each in the row below.
+- Mobile: one column in priority order: lead, secondary, briefs.
+- The lead has a larger heading and image. The others are text-first.
+```
+
+### A note on broken and asymmetric grids
+
+A **broken grid** keeps a normal grid, then lets one element break it on purpose: an image overlaps the next section, or a heading starts outside the column lines. An **asymmetric grid** uses columns of unequal width, such as 2fr and 1fr. Neither is an official CSS or Nielsen Norman Group type. They are editorial design techniques.
+
+Use them for one strong moment on a page, such as a portfolio hero. Keep text inside the grid, keep enough contrast where elements overlap, and keep the HTML order the same as the reading order.
+
+```plain
+Keep the 12-column grid for all text. Let the hero image overlap the next section by 64px on desktop only. On mobile, no overlap: the image sits above the text. Text must stay readable where layers overlap.
+```
+
+## Bento grid
+
+**What it is.** A bento grid places a few tiles of **different sizes** on one shared grid, like the compartments of a bento lunch box. Large tiles carry the main message, small tiles add details. It is a product marketing name, not a CSS term. Apple uses `bento-grid` as a class name in its own pages.
+
+<LayoutTypeDemo variant="bento" />
+
+**Use it when**
+
+- You present 4 to 8 features, stats, or highlights on one screen.
+- One or two items deserve more space than the others.
+- You want a product overview or a portfolio "about" section to feel designed and compact.
+
+**Avoid it when**
+
+- The list is long or comes from a database. Tile sizes are chosen by hand, so new items break the pattern.
+- Every item is equally important. Use a card grid.
+- Tiles hold long text. Bento tiles work best with a short title, one line, and a visual.
+
+**Seen on**
+
+- [Apple iPhone Air](https://www.apple.com/iphone-air/): the highlight sections use containers Apple names `bento` in its markup.
+- [Apple MacBook Air](https://www.apple.com/macbook-air/): highlight galleries are built as a `bento-grid` list.
+- [Stripe home page](https://stripe.com/): the modular solutions section is a component Stripe names `bento` in its markup.
+
+**Key terms**
+
+- **Tile**: one box in the bento.
+- **2 × 2 / 2 × 1 / 1 × 1 tile**: a tile's size in columns × rows.
+- **Fixed row height**: every row has the same height, so tile sizes stay predictable.
+- **Explicit placement**: you say where each tile goes, instead of letting the browser place it.
+- **Grid template areas**: a CSS way to name regions of the grid and place tiles by name.
+- **Priority order**: the stacking order on mobile. The HTML order should match it.
+
+**Prompt template**
+
+```plain
+Build a bento grid for the features section.
+- Desktop (768px+): 4 columns, fixed row height 128px, 16px gap. Tile 1 "Instant previews": 2 × 2, with a small bar chart visual. Tile 2 "Analytics": 2 × 1. Tile 3 "Audit log" and tile 4 "Edge network": 1 × 1 each.
+- Mobile: 2 columns. Tiles 1 and 2 span both columns, tiles 3 and 4 sit side by side. Keep this priority order in the HTML.
+- Each tile: short title, one line of text, rounded corners, a subtle border. Highlight only tile 1 with the accent color.
+- No animation that moves tiles. Respect prefers-reduced-motion.
+```
+
+```plain
+Build a portfolio "about me" bento with 4 tiles on a 3-column grid: a 2 × 2 tile with my photo and a one-line intro, a 1 × 1 tile with my location, a 1 × 1 tile with years of experience, and a 3 × 1 tile with my tech stack as small badges. Mobile: one column, photo first.
+```
+
+## Masonry (grid lanes)
+
+**What it is.** Masonry places items of different heights into columns, and each new item goes into the column with the most free space. The result is packed tightly, like bricks in a wall, with no gaps under short items. In CSS, the official name is **grid lanes**, from the CSS Grid Layout Module Level 3 specification. The specification uses Pinterest's search results as its example.
+
+<LayoutTypeDemo variant="masonry" />
+
+**Use it when**
+
+- Items have very different heights: photos in many shapes, pins, short notes.
+- Order across the row does not matter much. People browse, they do not read in sequence.
+
+**Avoid it when**
+
+- Order matters, for example ranked results or steps. Packing moves items into whichever column is shortest.
+- Users compare items side by side. Uneven rows make comparison hard.
+- Items are text cards that should line up. A card grid looks calmer.
+
+**Browser support (December 2026)**
+
+| Browser                     | `display: grid-lanes`                |
+| --------------------------- | ------------------------------------ |
+| Safari and iOS Safari 26.4+ | Supported                            |
+| Chrome and Edge             | Behind a flag, off by default        |
+| Firefox                     | Preview or flag only, off by default |
+| Global share of users       | About 11% (Can I use)                |
+
+The specification is still a W3C Working Draft. That means the safe way to use it is **progressive enhancement**: build a normal CSS grid first, then switch to `display: grid-lanes` only in browsers that support it (with `@supports`). In other browsers, the demo above shows a normal grid with small gaps under short items. That is the correct fallback, not a bug.
+
+Do not ask for CSS multi-column (`column-count`) as "masonry". It fills the first column top to bottom before it starts the second, so the order runs down instead of across. Avoid JavaScript masonry libraries for new work unless you need perfect packing in every browser today.
+
+**Seen on**
+
+- [Pinterest](https://www.pinterest.com/): the CSS specification uses Pinterest's search results as its example of this layout.
+
+**Key terms**
+
+- **Grid lanes**: the official CSS name for masonry (`display: grid-lanes`).
+- **Lane**: one column (or row) that items are packed into.
+- **Stacking axis**: the direction items pile up in, usually top to bottom.
+- **Progressive enhancement**: a working basic version for every browser, with the better version where supported.
+- **`@supports`**: a CSS check that applies rules only if the browser supports a feature.
+
+**Prompt template**
+
+```plain
+Build an image gallery with masonry using official CSS grid lanes.
+- Base: display: grid, columns as many as fit at least 200px wide, 16px gap, items aligned to the top.
+- Enhancement: inside @supports (display: grid-lanes), switch the container to display: grid-lanes.
+- No JavaScript layout library and no column-count.
+- Every image has width and height attributes so nothing jumps while loading. Keep the source order.
+```
+
+## Holy grail layout
+
+**What it is.** The holy grail layout is a whole-page frame: a header on top, a footer at the bottom, and between them a navigation column, the main content, and a sidebar. MDN builds it with named grid areas, and stacks it into one column on small screens.
+
+<LayoutTypeDemo variant="holy-grail" />
+
+**Use it when**
+
+- You build documentation, an admin panel, or an app with persistent navigation.
+- Users move between many pages and need the navigation and an "on this page" list always nearby.
+
+**Avoid it when**
+
+- You build a landing page. A column grid with full-width sections works better.
+- The page is short or mostly one reading column. Two sidebars add noise.
+
+**Seen on**
+
+- [MDN CSS reference](https://developer.mozilla.org/en-US/docs/Web/CSS): header, left navigation, main article, right "In this article" sidebar, and footer.
+- [web.dev Learn CSS](https://web.dev/learn/css/): header, course navigation, main content, and an "On this page" sidebar.
+
+**Key terms**
+
+- **Grid template areas**: named regions (header, nav, main, aside, footer) placed on the grid by name.
+- **Landmarks**: the semantic HTML elements `header`, `nav`, `main`, `aside`, and `footer`. Screen readers use them to jump around the page.
+- **Sticky sidebar**: a sidebar that stays visible while the main content scrolls.
+- **Sticky footer**: a footer that sits at the bottom of the screen even when the page content is short.
+
+**Prompt template**
+
+```plain
+Build a docs page with a holy grail layout using grid template areas.
+- Desktop (1024px+): header and footer full width. Three columns: nav 240px, main content flexible, "On this page" aside 200px. Nav and aside are sticky below the header.
+- Tablet (768px+): hide the aside, keep nav and main.
+- Mobile: one column in this order: header, main, footer. The nav opens from a menu button in the header.
+- Use header, nav, main, aside, footer landmarks. The footer stays at the bottom when content is short.
+```
+
+## Before you send the prompt
+
+Every layout prompt gets better with the same few details. [Part 1](/blog/layout-grid-basics#prompt-checklist-for-any-layout) has the full checklist and a starter prompt. The short version:
+
+- Name the layout type from this page.
+- Give columns, gaps, and spans for each breakpoint, mobile first.
+- Say whether it responds to the viewport or to its container.
+- Give the mobile order, and keep it the same as the HTML order.
+- Fix image sizes or aspect ratios, so nothing jumps while loading.
+- Name your stack and tokens, and ask for no new dependencies.
+
+## References
+
+- [Nielsen Norman Group: Using Grids in Interface Designs](https://www.nngroup.com/articles/using-grids-in-interface-designs/)
+- [MDN: Realizing common layouts using grids](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Common_grid_layouts)
+- [MDN: Grid template areas](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_template_areas)
+- [MDN: Grid layout and accessibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Accessibility)
+- [MDN: Grid lanes layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes)
+- [W3C: CSS Grid Layout Module Level 3](https://www.w3.org/TR/css-grid-3/)
+- [Can I use: CSS Grid Lanes](https://caniuse.com/css-grid-lanes)
+- [WebKit: When will CSS Grid Lanes arrive?](https://webkit.org/blog/17758/when-will-css-grid-lanes-arrive-how-long-until-we-can-use-it/)
+- [MDN: Multiple-column layout](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Multicol_layout)
+- [web.dev: Macro layouts](https://web.dev/learn/design/macro-layouts)

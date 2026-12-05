@@ -15,6 +15,7 @@ export type ReadingPosition = {
 
 const SERIES_TITLES: Record<string, string> = {
   "learning-ai-engineering": "Learning AI Engineering in Public",
+  "ui-layout": "UI Layout, Explained",
 };
 
 export function getSeriesTitle(series: string): string {

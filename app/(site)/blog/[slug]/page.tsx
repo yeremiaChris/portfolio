@@ -13,6 +13,7 @@ import { BlogPostTitleMeta } from "@/components/blog/BlogPostTitleMeta";
 import { BlogToc } from "@/components/blog/BlogToc";
 import { BlogTocMobile } from "@/components/blog/BlogTocMobile";
 import { BlogTagBadge } from "@/components/blog/BlogTagBadge";
+import { HierarchyDemo } from "@/components/blog/HierarchyDemo";
 import { LayoutDemo } from "@/components/blog/LayoutDemo";
 import { LayoutTypeDemo } from "@/components/blog/LayoutTypeDemo";
 import { ReadingResume } from "@/components/blog/ReadingResume";
@@ -156,6 +157,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 options={mdxOptions}
                 components={{
                   ...blogPostMdxComponents,
+                  HierarchyDemo,
                   LayoutDemo,
                   LayoutTypeDemo,
                 }}

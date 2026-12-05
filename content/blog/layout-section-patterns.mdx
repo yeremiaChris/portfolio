@@ -1,0 +1,651 @@
+---
+title: "Section and Component Patterns: The Building Blocks Inside a Page, and How to Ask AI for Them"
+description: "A reference for the sections and components inside a page: hero, zigzag rows, cards or a table, timeline, pricing and comparison tables, gallery and carousel, tabs, accordion, modal dialog, bottom and side sheets, plus eight layout primitives as prompt vocabulary. Each has a demo, when to use it, real examples, key terms, and a copyable prompt."
+date: "2026-12-05"
+tags: ["css", "tailwind", "layout"]
+featured: false
+draft: false
+series: "ui-layout"
+part: 5
+---
+
+A page layout gives you the frame. Inside it, a page is a stack of sections: a hero, a row of features, a pricing table, a list of questions. Each section has a known pattern, and each pattern has rules that make it work. Name the pattern and its rules in your prompt, and an AI tool does not have to guess.
+
+This is part 5 of **UI Layout, Explained**. [Part 1](/blog/layout-grid-basics) covers grid words, [part 2](/blog/layout-grid-types) covers grid layout types, [part 3](/blog/layout-hierarchy-and-spacing) covers hierarchy and spacing, and [part 4](/blog/layout-page-patterns) covers page layouts. This part goes one level down, to the sections and components inside a page. It ends with eight small layout primitives you can use as words in any prompt.
+
+## Quick jump
+
+- [Hero](#hero): the first section, with one message and one main action.
+- [Zigzag feature rows](#zigzag-feature-rows): image and text rows that swap sides.
+- [Cards or a table](#cards-or-a-table): two ways to show a set of items.
+- [Timeline](#timeline): dated events in order.
+- [Pricing cards](#pricing-cards): a few plans side by side.
+- [Comparison table](#comparison-table): plans or products compared feature by feature.
+- [Gallery and carousel](#gallery-and-carousel): many images, all at once or one row at a time.
+- [Tabs](#tabs): panels in one place, one shown at a time.
+- [Accordion](#accordion): stacked headings that open and close.
+- [Modal dialog](#modal-dialog): a box that blocks the page until you answer.
+- [Bottom sheet and side sheet](#bottom-sheet-and-side-sheet): panels that slide in from an edge.
+- [Layout primitives](#layout-primitives): eight small words for any layout.
+
+## Which pattern should you pick
+
+Start from what the section must do. Find the row that matches.
+
+| If you need…                                       | Pick                                                        | On a phone it usually…                         |
+| -------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------- |
+| One message and one action at the top of a page    | [Hero](#hero)                                               | Stacks, with the action in the first screen    |
+| To explain a few features with pictures            | [Zigzag feature rows](#zigzag-feature-rows)                 | Stacks each row: image, then text              |
+| To browse a few varied items                       | [Cards](#cards-or-a-table)                                  | One card per row                               |
+| To scan, sort, or compare many items               | [Table](#cards-or-a-table)                                  | Fewer columns, or a card per row               |
+| To show what happened when                         | [Timeline](#timeline)                                       | Keeps one line, dates above entries            |
+| To sell two to four plans                          | [Pricing cards](#pricing-cards)                             | Stacks the plans                               |
+| To compare plans or products on many features      | [Comparison table](#comparison-table)                       | About two columns plus a sticky feature column |
+| To show many images at once                        | [Gallery](#gallery-and-carousel)                            | Two columns                                    |
+| To show a few items in limited space               | [Carousel](#gallery-and-carousel)                           | One item plus part of the next                 |
+| To group long content people read one part at once | [Tabs](#tabs)                                               | Short labels, or an accordion                  |
+| Many sections where people need only a few         | [Accordion](#accordion)                                     | Same, and even more useful                     |
+| A decision that must happen before going on        | [Modal dialog](#modal-dialog)                               | Fills most of the width                        |
+| Extra details or controls without leaving the page | [Bottom sheet and side sheet](#bottom-sheet-and-side-sheet) | Bottom sheet                                   |
+
+Real pages combine patterns. A product page is often a hero, zigzag feature rows, pricing cards, a comparison table, and an accordion of questions. A pricing comparison can hold accordion groups inside the table. Describe each section in order.
+
+Each section below has the same parts: what the pattern is, a demo, when to use it and when not to, real examples, key terms, and a prompt template. The demos show a wide screen and a phone in this site's colors. Interactive parts, like tabs and dialogs, are shown in one static state, and the caption says how they behave. "Seen on" examples were measured in December 2026 at 1280px and 375px wide. "Documented in" links go to design system guidance where no public page could be checked. Pages can change later.
+
+## Hero
+
+**What it is.** The first section of a landing or product page. It holds one headline, one short supporting line, one main action, and often one image or video. Its job is to say what this is and what to do next.
+
+The top of the page gets the most attention. In NN/g's eyetracking research, people spent about 57% of their viewing time above the fold and 74% in the first two screens. So the headline and the main action belong in the first screen on every device. NN/g also suggests a static hero instead of a rotating carousel, because people often miss later slides (see [carousel](#gallery-and-carousel)).
+
+There is no standard spec for a hero. One primary action and at most one secondary action is a common rule of thumb, not a rule from a standards body.
+
+<SectionPatternDemo variant="hero" />
+
+**Use it when**
+
+- A landing page, a product page, or a home page needs one clear message.
+- There is one main action, like "Start free" or "Book a demo".
+
+**Avoid it when**
+
+- People come to work, not to be convinced. App screens, dashboards, and docs should start with the content.
+- You want to show many offers at once. A tall hero pushes them all down. Use cards instead.
+
+**Seen on**
+
+- [Vercel home page](https://vercel.com/): a 64px headline with two actions, "Deploy now" and "Talk to sales". At 375px the headline drops to 48px, centers, and the first action still ends at 578px of an 812px screen.
+- [Notion AI](https://www.notion.com/product/ai): a 64px headline with "Try for free" and "Request a demo". At 375px the headline is 42px and the first action ends at 740px, inside the first screen.
+
+**Key terms**
+
+- **Above the fold**: what shows before any scrolling. The fold moves with the screen size, but it always exists.
+- **Primary action (CTA)**: the one button you most want people to press. CTA means "call to action".
+- **Value proposition**: the headline that says what the product does for the reader.
+
+**Prompt template**
+
+```plain
+Build a hero section for [product].
+- Headline: [text], one line on desktop, at most three on phones.
+- One supporting sentence under it, max 60 characters per line.
+- One primary button "[action]" and one secondary text link "[action]". No more.
+- Visual: [image or product screenshot] beside the text on wide screens, below it on phones.
+- On a 375 by 812 phone, the headline and the primary button are visible without scrolling.
+- No auto-playing carousel. Reserve the image size so nothing shifts while it loads.
+```
+
+## Zigzag feature rows
+
+**What it is.** A run of rows, each with an image on one side and text on the other. In a zigzag layout, also called an alternating layout, the image swaps sides on every row. In an aligned layout, the image stays on the same side.
+
+NN/g tested both with eyetracking. When images carry real information, zigzag and aligned layouts worked equally well. When images are decorative, people ignored them, and the zigzag made them stumble while scanning, because the text jumped from side to side. Aligned text and images scanned more efficiently.
+
+<SectionPatternDemo variant="zigzag" />
+
+**Use it when**
+
+- Each feature has its own informative picture, like a screenshot of that feature.
+- There are a few features, about three to six, each worth a short paragraph.
+
+**Avoid it when**
+
+- The images are stock photos or decoration. Keep the text in one aligned column, or drop the images.
+- There are many features. Use a grid of cards.
+
+**Seen on**
+
+- [Shopify online store](https://www.shopify.com/online-store): feature blocks switch columns. "Sell worldwide or wholesale" is in the right column, "Drag and drop" in the left, then "The custom content customers need" has text left and media right.
+- [Mailchimp email features](https://mailchimp.com/features/email/): the aligned version. Four rows in a row keep the image on the left and the text on the right.
+
+**Key terms**
+
+- **Zigzag (alternating) layout**: rows where the image side swaps every time.
+- **Aligned layout**: rows where the image always sits on the same side.
+- **Informative image**: an image that shows something the text does not, like a screenshot. The opposite is a decorative image.
+
+**Prompt template**
+
+```plain
+Build a feature section with [3] rows. Each row: a screenshot of the feature and a heading, two sentences, and a text link.
+- Wide screens: image and text side by side, 50/50, vertically centered. [Alternate the image side on every row / Keep the image on the left in every row].
+- Phones: stack every row the same way, image first, then text. Do not alternate on phones.
+- Keep the text column left-aligned with a max width of 60 characters.
+- Use informative screenshots, not decorative photos.
+```
+
+## Cards or a table
+
+**What it is.** Two ways to show a set of items. A card is a small container with an image, a title, and a few facts, which links to more. A table puts every item in a row and every attribute in a column.
+
+NN/g says cards suit browsing, and lists or tables suit searching. Cards break the ranking, are less scannable, and take more space. Tables scale to many items and make comparison easy. NN/g lists four table tasks: find items that match criteria, compare items, view or edit one row, and act on several rows. With cards, people must re-orient on every card and keep facts in memory to compare.
+
+For tables, the WAI-ARIA guide recommends the native HTML table element whenever possible. MDN shows the basics: a caption names the table, and header cells use scope to say if they head a row or a column.
+
+<SectionPatternDemo variant="cards-table" />
+
+**Use cards when**
+
+- Items are varied and visual, like blog posts, templates, or products.
+- People browse and pick, without comparing many values.
+
+**Use a table when**
+
+- Items share the same attributes and people compare, sort, or filter them.
+- People act on several items at once, like selecting rows to delete.
+
+**On phones**
+
+- NN/g says only about two columns stay readable for wordy content. Keep the key columns, stick the first column and the header, and signal sideways scrolling. Turning each row into a card is an option when people only view, not compare.
+
+**Seen on**
+
+- [Next.js blog](https://nextjs.org/blog): posts as cards, three per row at 1280px and one per row at 375px, each with a date.
+- [The next.js repository on GitHub](https://github.com/vercel/next.js): the file list is a table with four columns.
+
+**Key terms**
+
+- **Card**: a container for a short, related set of facts that links to a detail page.
+- **Common region**: things inside one border or background read as one group. Cards rely on it.
+- **Header cell**: a table cell that names a row or a column.
+- **Caption**: the table's title, read first by screen readers.
+
+**Prompt template**
+
+```plain
+Show [items] as a [card grid / table].
+Card grid: cards with [image, title, two facts], 3 per row on wide screens, 2 on tablets, 1 on phones. The whole card links to the detail page. Equal card heights.
+Table: a native HTML table with a caption "[name]" and header cells with scope. Columns: [list in priority order]. The header row stays visible while scrolling. Sortable by [columns].
+On phones, keep [first two columns] visible, stick the first column, and show a fade at the edge to signal sideways scrolling.
+```
+
+## Timeline
+
+**What it is.** A list of events in time order along one line. Each entry has a date, a short title, and a few lines of detail. Changelogs, order tracking, and project histories use it.
+
+No design system treats a timeline as its own component, so the layout is a common convention. The markup has solid basis on MDN: an ordered list says the order matters, and the time element gives each date a machine-readable value. Pick one direction, newest first or oldest first, and keep it.
+
+<SectionPatternDemo variant="timeline" />
+
+**Use it when**
+
+- The order of events is the point: a changelog, a shipment's status, a company history.
+- Dates help people find their place.
+
+**Avoid it when**
+
+- Order does not matter. Use a plain list or cards.
+- People need to compare events on many attributes. Use a table.
+
+**Seen on**
+
+- [Vercel changelog](https://vercel.com/changelog): newest first, with dates in their own column beside each entry at 1280px. At 375px the date stays on the left in a narrow column. Each date uses a time element with a full date and time.
+- [GitHub changelog](https://github.blog/changelog/): entries grouped under month headings, like "December 2026", each with a time element.
+
+**Key terms**
+
+- **Ordered list**: a list where the order carries meaning.
+- **Reverse chronological**: newest first. The usual order for changelogs and feeds.
+- **Machine-readable date**: a date also written in a fixed format, like 2026-12-04, so software can read it.
+
+**Prompt template**
+
+```plain
+Build a timeline of [events], [newest / oldest] first.
+- Use an ordered list. Each entry: a time element with a machine-readable date, a title, and up to three lines of text.
+- Wide screens: a date column on the left, a thin vertical line with a dot per entry, the content on the right. Highlight the current or latest entry.
+- Phones: one vertical line on the left, the date above each entry.
+- Group entries under month headings if there are more than [20].
+```
+
+## Pricing cards
+
+**What it is.** Two to four plans side by side as cards. Every card has the same parts in the same order: plan name, price, a one-line summary, one action button, and a short list of what is included. Often one plan is marked as recommended.
+
+NN/g's comparison table guidance names pricing packages and membership levels as a typical use. It suggests showing no more than five items and keeping content consistent, short, and aligned, so people can compare at a glance. Its golden rule is to do the work for the reader. Marking one plan as recommended is a common convention, not a rule from these sources.
+
+<SectionPatternDemo variant="pricing" />
+
+**Use it when**
+
+- There are two to four plans, and each can be summed up in a short list.
+- The price is visible and fixed.
+
+**Avoid it when**
+
+- There are many plans or many features to compare. Add a [comparison table](#comparison-table) under the cards.
+- Prices depend on a quote. Use a contact form instead of fake prices.
+
+**Seen on**
+
+- [Linear pricing](https://linear.app/pricing): Free, Basic, Business, and Enterprise in one row at 1280px, stacked in one column at 375px, with no sideways scrolling.
+
+**Key terms**
+
+- **Plan (tier)**: one package with its own price and features.
+- **Billing toggle**: a switch between monthly and yearly prices.
+- **Recommended plan**: the plan you suggest to most people, marked with a label and stronger color.
+
+**Prompt template**
+
+```plain
+Build a pricing section with [3] plans: [names and prices].
+- One card per plan, same order inside every card: name, price with period, one-line summary, one button, then up to [6] features with check marks.
+- Mark "[plan]" as Recommended with a label and the accent color. Text stays readable at 4.5:1 contrast.
+- Wide screens: cards in one row, equal heights, buttons aligned. Phones: stack the cards, recommended plan first or in its usual order.
+- Monthly and yearly toggle above the cards; the yearly saving is shown as text.
+- Link to the full comparison table below.
+```
+
+## Comparison table
+
+**What it is.** A table where each column is a plan or product and each row is a feature or attribute. Cells hold short values, like a check mark, a number, or a few words.
+
+NN/g's advice: compare up to five items, use the standard layout of items as columns and attributes as rows, keep the text short, and make rows easy to tell apart. Keep the column headers sticky so people always know which column is which. Use attributes that matter to the decision. On phones, NN/g says about two columns stay readable, and recommends a sticky first column, a clear signal of sideways scrolling, and accordions to group rows. Turning the phone sideways is a last resort.
+
+<SectionPatternDemo variant="comparison" />
+
+**Use it when**
+
+- People choose between a few plans or products with many features.
+- The same attributes apply to every item.
+
+**Avoid it when**
+
+- There are only a few features. [Pricing cards](#pricing-cards) are enough.
+- Items do not share attributes. A table full of "N/A" helps nobody.
+
+**Seen on**
+
+- [GitHub pricing](https://github.com/pricing): a native table with four columns (the feature column, Free, Team, Enterprise) and 78 rows. The header row is sticky and stays at the top while you scroll the table. The features sit in eight groups, each with a heading button that opens and closes it.
+
+**Key terms**
+
+- **Sticky header row**: the row of column names stays in view while the table scrolls.
+- **Sticky first column**: the feature names stay in view while the table scrolls sideways.
+- **Row grouping**: related rows under one heading, often collapsible.
+- **Zebra striping**: alternating row backgrounds that help the eye follow a row.
+
+**Prompt template**
+
+```plain
+Build a comparison table for [plans or products].
+- A native HTML table with a caption. Columns: the feature column, then [up to 4 items]. Rows: [features], grouped under [group names].
+- Cells: a check icon with hidden text "Included", a dash with hidden text "Not included", or a short value.
+- The header row with item names and buttons is sticky while scrolling.
+- Each group heading is a button that collapses its rows, expanded by default.
+- Phones: the feature column is sticky, about two item columns fit, and a fade at the edge signals sideways scrolling.
+```
+
+## Gallery and carousel
+
+**What it is.** Two ways to show many images. A gallery shows them all at once in a grid. A carousel shows one item, or a few, in a row, and people move through the rest with buttons or swipes. Some carousels move on their own, which is called auto-rotation or auto-forwarding.
+
+Carousels have real usability costs. NN/g reports that people often scroll past them and miss every frame after the first, and may judge the whole site by the one frame they saw. In one study, a user missed an offer because the panel moved on before they could read it. NN/g's advice:
+
+- Consider a static hero instead.
+- Do not auto-forward on mobile. If you auto-forward on desktop, give people time to read.
+- Make it obvious there is more: clear, large buttons, a position indicator, or part of the next item showing at the edge.
+- Put important content somewhere else on the page as well.
+
+Accessibility rules are strict. The WAI-ARIA carousel pattern asks for previous and next buttons. If the carousel rotates on its own, it needs a stop and start button, it stops when keyboard focus moves into it or the mouse hovers over it, and it does not restart unless asked. WCAG 2.2 adds that anything that moves on its own for more than five seconds, next to other content, needs a way to pause, stop, or hide it.
+
+A gallery is simpler. Reserve each image's space with a fixed aspect ratio, as web.dev advises, so the page does not shift while images load. For a carousel that scrolls sideways, CSS scroll snap stops each item at a clean position. MDN also documents newer CSS features for carousel buttons and markers.
+
+<SectionPatternDemo variant="gallery" />
+
+<SectionPatternDemo variant="carousel" />
+
+**Use a gallery when**
+
+- People should see and compare many images at once: a portfolio, product photos, search results.
+
+**Use a carousel when**
+
+- Space is tight and the items are equal in value, like related products or customer quotes.
+- People are browsing, not hunting for one key message.
+
+**Avoid a carousel when**
+
+- The content is important. Put it in a static section.
+- You want it to auto-rotate on a phone.
+
+**Seen on**
+
+- [Apple iPhone page](https://www.apple.com/iphone/): the "Why Apple is the best place to shop iPhone" carousel snaps sideways, shows part of the next card at the edge, and has labelled previous and next buttons. A separate hero gallery has its own play and pause button.
+- [Notion AI](https://www.notion.com/product/ai): a carousel of four slides, marked as a carousel for screen readers, with previous and next buttons and a polite live region. It did not move on its own in 12 seconds of watching.
+
+**Key terms**
+
+- **Slide**: one item in a carousel.
+- **Auto-rotation (auto-forwarding)**: slides change without anyone asking.
+- **Peek (bleed)**: part of the next item shows at the edge to signal more.
+- **Scroll snap**: scrolling stops on item edges instead of anywhere.
+- **Aspect ratio**: the width-to-height shape, like 4:3, used to reserve space.
+
+**Prompt template**
+
+```plain
+Build a [gallery / carousel] of [items].
+Gallery: a grid with a fixed [4:3] aspect ratio for every image, [4] columns on wide screens, 2 on phones. Every image has alt text.
+Carousel: one row that scrolls sideways with scroll snap. Show [3] items on wide screens and 1 on phones, with part of the next item visible at the edge.
+- Previous and next buttons with labels, at least 44px, always visible. A "2 of 6" position indicator.
+- No auto-rotation. If you must rotate: a Pause button first, stop on hover and on keyboard focus, never on phones, and respect reduced motion.
+- Slides that are not visible are hidden from screen readers.
+```
+
+## Tabs
+
+**What it is.** A row of labels, called tabs, above a set of panels. Only one panel is visible at a time, and choosing a tab shows its panel in the same place.
+
+The WAI-ARIA tabs pattern describes the keyboard model. Tab moves focus into the tab list, onto the active tab, and the next Tab moves into the panel. Left and Right arrows move between tabs and wrap at the ends. A tab can open its panel as soon as it gets focus (automatic activation), or only when people press Enter or Space (manual activation).
+
+NN/g says tabs fit when content is long, falls into clear groups, and people do not need to see two panels at once. Keep tabs few, so they fit on one row, and labels short and descriptive. The default tab gets the most attention, so put the most used content first. If the content has no clear groups, use one page with subheadings. NN/g also notes that accordions often work better than tabs on phones. Apple's guidelines add: use nouns or short noun phrases as labels, keep controls in a panel affecting only that panel, and avoid more than six tabs.
+
+Tabs inside a page are not the same as navigation tabs that load other pages. Navigation belongs in a nav landmark with links.
+
+<SectionPatternDemo variant="tabs" />
+
+**Use it when**
+
+- Long content splits into a few clear groups, like Overview, Specs, and Reviews.
+- People need one group at a time. Code samples per package manager are a classic case.
+
+**Avoid it when**
+
+- People need to compare panels side by side. Show them together.
+- There are more than about six groups, or labels are long. Use a select menu, an accordion, or a page with headings.
+
+**Seen on**
+
+- [Next.js installation docs](https://nextjs.org/docs/app/getting-started/installation): tabs for pnpm, npm, yarn, and bun. Pressing Right moves focus to npm and selects it at once (automatic activation).
+- [Stripe quickstart](https://docs.stripe.com/payments/quickstart): tabs for Terminal, Bundler, and GitHub. Pressing Right moves focus to Bundler, but it is only selected when activated (manual activation).
+
+**Key terms**
+
+- **Tab list**: the row of tabs.
+- **Tab panel**: the content area for one tab.
+- **Selected tab**: the tab whose panel is visible. Screen readers announce it as selected.
+- **Automatic or manual activation**: whether focus alone opens a panel, or a key press is also needed.
+
+**Prompt template**
+
+```plain
+Build tabs for [content] with [3] tabs: [short noun labels].
+- Follow the WAI-ARIA tabs pattern: tablist, tab, and tabpanel roles, with the selected state.
+- Keyboard: Tab enters the active tab, Left and Right arrows move and wrap, Home and End jump to the first and last. [Automatic / manual] activation.
+- Selected tab: an accent underline and stronger text, not color alone.
+- "[Most used tab]" is first and selected by default.
+- Phones: labels fit in one row without scrolling; if they cannot, use an accordion instead.
+```
+
+## Accordion
+
+**What it is.** A vertical list of headings, each of which opens and closes a section of content below it. People see all the headings at once and open only what they need.
+
+The WAI-ARIA accordion pattern puts each heading's button inside a real heading element. The button says whether its section is expanded and which section it controls. On the web, the native details and summary elements give the same open-and-close behavior without script, and MDN notes that giving several details elements the same name lets only one be open at a time.
+
+NN/g says accordions fit when people need only a few pieces of the content, for step-by-step flows, and for independent sections like FAQs or product details. They shorten long pages on phones. Avoid them when people need most of the content, because every click adds work and hides content they wanted, or when there is little content. Apple adds: put the most used options in view, hide the advanced ones, and label each heading so it says what is inside.
+
+<SectionPatternDemo variant="accordion" />
+
+**Use it when**
+
+- People look for one answer among many, like an FAQ.
+- A long page on a phone has several loosely related sections.
+
+**Avoid it when**
+
+- People need to read most sections. Show the content with headings.
+- There are only two or three short sections. Just show them.
+
+**Seen on**
+
+- [Vercel pricing](https://vercel.com/pricing): the FAQ uses native details and summary elements, so several answers can be open at once.
+- [GitHub pricing](https://github.com/pricing): feature groups in the comparison table use heading buttons with an expanded state and a link to the section they control.
+
+**Key terms**
+
+- **Disclosure**: one button that shows or hides one piece of content. An accordion is a group of disclosures.
+- **Expanded state**: whether a section is open. Screen readers announce it.
+- **Exclusive accordion**: only one section can be open at a time.
+
+**Prompt template**
+
+```plain
+Build an accordion for [content] with [n] sections.
+- Use native details and summary elements. [Allow several open / Only one open at a time, using a shared name].
+- Each summary reads like a question or a clear label, with a chevron that turns when open.
+- All sections closed by default, except [first section].
+- Do not hide content most people need; show that as normal text above the accordion.
+- Respect reduced motion: no height animation, just open.
+```
+
+## Modal dialog
+
+**What it is.** A box that opens over the page and blocks everything behind it until people answer or close it. A nonmodal dialog opens without blocking the page.
+
+NN/g lists the costs: a modal demands attention, interrupts the task, makes people forget what they were doing, adds a step just to close it, and hides the content behind. Use it for important warnings, to confirm an irreversible or destructive action, to ask for information needed to continue, or to split a complex flow into steps. Show form errors inline, not in a modal. For tasks that are not critical, consider a nonmodal dialog. Apple agrees: present content modally only when there is a clear benefit, and always give an obvious way out.
+
+The WAI-ARIA dialog pattern sets the behavior. The page behind is inert, focus moves into the dialog, Tab stays inside, Escape closes it, and focus returns to the button that opened it. The native dialog element on MDN gives most of this for free.
+
+<SectionPatternDemo variant="modal" />
+
+**Use it when**
+
+- People must confirm a destructive action, like deleting a project.
+- The next step cannot happen without one piece of information.
+
+**Avoid it when**
+
+- You want to show news, a promotion, or a newsletter sign-up.
+- You are reporting form errors. Put them next to the fields.
+- The task is long. Use a full page or a sheet.
+
+**Documented in**
+
+- [WAI-ARIA APG: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/): keyboard and focus rules.
+- [MDN: The dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog): the native element.
+- [Material Design 3: Dialogs](https://m3.material.io/components/dialogs/overview): basic and full-screen dialogs for important prompts in a flow.
+- Part 4's [off-canvas drawer](/blog/layout-page-patterns#off-canvas-drawer) lists measured sites that follow the same focus rules.
+
+**Key terms**
+
+- **Modal**: blocks the page until closed. **Nonmodal**: the page stays usable.
+- **Scrim**: the dim layer over the page behind a modal.
+- **Focus return**: after closing, focus goes back to the button that opened the dialog.
+- **Destructive action**: an action that cannot be undone, like delete.
+
+**Prompt template**
+
+```plain
+Build a confirmation dialog for [action].
+- Use the native dialog element as a modal. Title "[question]", one sentence of consequence, then two buttons: "Cancel" and "[Action]" in the danger style.
+- The page behind is inert under a scrim. Focus moves to [Cancel]. Tab stays inside. Escape and Cancel close it. Focus returns to the trigger button.
+- Max width 28rem on wide screens; on phones, full width minus 16px margins.
+- No modal for errors or promotions.
+```
+
+## Bottom sheet and side sheet
+
+**What it is.** A panel that slides in from an edge to hold extra details or controls related to the page. A bottom sheet comes up from the bottom, mostly on phones. A side sheet comes in from the side, mostly on wider screens. Both can be standard, which leaves the page usable, or modal, which blocks it.
+
+Material Design 3 suggests bottom sheets for compact and medium windows, under 840 dp wide, for secondary content that can be dismissed. Modal bottom sheets block the app until they are confirmed or dismissed. Side sheets offer optional content and actions without interrupting the main content. Standard side sheets fit medium and expanded windows, and modal side sheets are often used on phones.
+
+NN/g warns about three common problems: no clear way to close the sheet, sheets stacked on top of each other, and sheets that cover content people still need. Support the Back gesture, add a visible close button, since the grab handle is easy to miss, and never stack sheets. Apple's guidelines describe a sheet as a scoped task close to the current context, with Cancel and Done buttons, and suggest other approaches for long or complex flows.
+
+<SectionPatternDemo variant="sheets" />
+
+**Use it when**
+
+- Filters, sort options, or share actions on a phone.
+- Details of a selected item, like a map pin, while the page stays in view.
+
+**Avoid it when**
+
+- The content is needed all the time. Put it on the page.
+- The task is long, or opens another sheet. Use a full page.
+
+**Documented in**
+
+- [Material Design 3: Bottom sheets](https://m3.material.io/components/bottom-sheets/overview): standard and modal, max width 640dp, optional drag handle with a 48dp touch target.
+- [Material Design 3: Side sheets](https://m3.material.io/components/side-sheets/overview): standard and modal side sheets.
+- [NN/g: Bottom Sheets](https://www.nngroup.com/articles/bottom-sheet/): definitions and usability guidelines.
+- [Apple Human Interface Guidelines: Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets): modal and nonmodal sheets on iOS and iPadOS.
+
+**Key terms**
+
+- **Standard sheet**: sits beside or over part of the page, and the page stays usable.
+- **Modal sheet**: blocks the page under a scrim until closed.
+- **Grab handle (drag handle)**: the short bar at the top of a bottom sheet for dragging it.
+- **Detent**: a height a sheet can rest at, like half or full screen.
+
+**Prompt template**
+
+```plain
+Build [filters] as a modal bottom sheet on phones and a standard side sheet on wide screens (840px and up).
+- Bottom sheet: rises from the bottom, up to 90% of the screen height, max width 640px, top corners rounded. A grab handle and a visible Close button with a 44px target.
+- Side sheet: 360px wide on the trailing side; the page stays usable beside it.
+- Modal behavior on phones: scrim, inert page, focus moves in, Escape and Back close it, focus returns to the trigger.
+- Never open a second sheet from this one. Respect reduced motion.
+```
+
+## Layout primitives
+
+**What it is.** Small, reusable layout jobs that combine into any section. The book _Every Layout_ by Heydon Pickering and Andy Bell gives them short names. These names are useful prompt words, because each one packs a whole set of rules into one word.
+
+Every Layout explains three of them in its free chapters. The **Stack** puts space between siblings from the parent, so no stray margins pile up at the edges. The **Sidebar** puts a narrow element beside a wide one, and they stack when the wide one would get no wider than half the container. The **Switcher** flips a row of items into a column when its container gets narrower than a set width, or when there are too many items. Every Layout prefers these container-based switches to device breakpoints.
+
+The other names come from paid chapters, so only the names are used here. The descriptions below are in our own words, and the techniques are standard CSS documented on MDN.
+
+<SectionPatternDemo variant="primitives" />
+
+| Primitive | What it does                                                                                      | Ask for it like this                                                             |
+| --------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Stack     | Even vertical space between children, set on the parent                                           | "A stack with 16px gap between the heading, text, and button."                   |
+| Cluster   | Items in a row that wrap onto new lines, with even gaps                                           | "Tags as a cluster: wrap, 8px gap, left aligned."                                |
+| Center    | A column with a max width, centered, with side padding                                            | "Center the content: max width 66 characters, 16px side padding."                |
+| Cover     | A section at least one screen tall, with the main element centered and the rest at top and bottom | "A cover section: min height 100% of the screen, headline centered."             |
+| Switcher  | A row that becomes a column when the container is narrow                                          | "Three cards as a switcher: row above 40rem container width, column below."      |
+| Reel      | A row that scrolls sideways, often with scroll snap                                               | "A reel of cards: scrolls sideways, snaps to each card, next card peeks."        |
+| Frame     | A box with a fixed aspect ratio that crops media to fit                                           | "Put each image in a 16:9 frame; crop to fill."                                  |
+| Sidebar   | A narrow element beside a wide one that stacks when space runs out                                | "Sidebar: image 240px wide beside the text, stack when text would be under 50%." |
+
+**Key terms**
+
+- **Primitive**: one small layout job, used as a building block.
+- **Composition**: nesting primitives inside each other, like a stack inside each card of a switcher.
+- **Container-based switch**: a layout change based on the width of its container, not the screen. In CSS this is a container query.
+
+**Prompt template**
+
+```plain
+Build [section] by composing layout primitives. Do not use device breakpoints where a container-based switch works.
+- Outer: center, max width [1200px], 24px side padding.
+- Inside: a stack with [48px] gap.
+- Cards: a switcher, row above [40rem] container width, column below. Each card is a stack with [12px] gap.
+- Tags in each card: a cluster with 8px gap.
+- Images: a frame with a [4:3] aspect ratio.
+```
+
+## Before you send the prompt
+
+Every section or component prompt gets better with the same details.
+
+- **Name the pattern and its parts.** Use the names on this page, and list the parts in order, like "name, price, summary, button, features".
+- **Say how it changes on a phone.** Stack, drop columns, switch to an accordion, or move into a bottom sheet.
+- **Describe every state** for interactive parts: closed, open, selected, focused, disabled.
+- **Give the keyboard rules.** Arrows for tabs, Escape for dialogs and sheets, focus return after closing. Point to the WAI-ARIA pattern by name.
+- **Ban auto-motion by default.** No auto-rotating carousels, and respect reduced motion.
+- **Prefer native HTML:** table for tables, details and summary for accordions, dialog for dialogs, ol and time for timelines.
+- **Reserve space for media** with an aspect ratio, so nothing shifts while loading.
+- **Use the primitives as words** for the small layout inside each section.
+
+**Starter prompt**
+
+```plain
+Build the [page] sections in [stack]. Use the existing design tokens. No new dependencies.
+
+Sections, in order
+1. [Hero]: [headline], one primary action "[text]", [visual].
+2. [Feature rows, aligned]: [3] rows of screenshot plus text.
+3. [Pricing cards]: [plans]; then a [comparison table] with grouped, collapsible rows.
+4. [FAQ accordion]: [n] questions, native details and summary.
+
+Layout
+- Use layout primitives: center for the page column, stack for vertical rhythm, switcher for card rows, cluster for tags.
+- Phones (under 600px): [how each section changes].
+
+Behavior and accessibility
+- Interactive parts follow the WAI-ARIA patterns for [tabs, accordion, dialog, carousel].
+- No auto-rotation. Respect reduced motion. Media reserve space with an aspect ratio.
+- Text contrast at least 4.5:1. No horizontal scrolling at 320px, except inside tables and reels.
+```
+
+Next, part 6 covers typography and scale: type sizes, line height, and line length.
+
+## References
+
+- [WAI-ARIA APG: Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/)
+- [WAI-ARIA APG: Accordion pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/)
+- [WAI-ARIA APG: Carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
+- [WAI-ARIA APG: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- [WAI-ARIA APG: Table pattern](https://www.w3.org/WAI/ARIA/apg/patterns/table/)
+- [W3C WAI: Carousels tutorial](https://www.w3.org/WAI/tutorials/carousels/)
+- [W3C WAI: Tables tutorial](https://www.w3.org/WAI/tutorials/tables/)
+- [WCAG 2.2: Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html)
+- [NN/g: Carousel Usability: Effective UI for Content Overload](https://www.nngroup.com/articles/designing-effective-carousels/)
+- [NN/g: Auto-Forwarding Carousels, Accordions Annoy Users & Reduce Visibility](https://www.nngroup.com/articles/auto-forwarding/)
+- [NN/g: Tabs, Used Right](https://www.nngroup.com/articles/tabs-used-right/)
+- [NN/g: Accordions on Desktop: When and How to Use](https://www.nngroup.com/articles/accordions-on-desktop/)
+- [NN/g: Accordions for Complex Website Content on Desktops](https://www.nngroup.com/articles/accordions-complex-content/)
+- [NN/g: Modal & Nonmodal Dialogs: When (& When Not) to Use Them](https://www.nngroup.com/articles/modal-nonmodal-dialog/)
+- [NN/g: Cards: UI-Component Definition](https://www.nngroup.com/articles/cards-component/)
+- [NN/g: Data Tables: Four Major User Tasks](https://www.nngroup.com/articles/data-tables/)
+- [NN/g: Comparison Tables for Products, Services, and Features](https://www.nngroup.com/articles/comparison-tables/)
+- [NN/g: Mobile Tables: Comparisons and Other Data Tables](https://www.nngroup.com/articles/mobile-tables/)
+- [NN/g: Zigzag Image–Text Layouts Make Scanning Less Efficient](https://www.nngroup.com/articles/zigzag-page-layout/)
+- [NN/g: Bottom Sheets: Definition and UX Guidelines](https://www.nngroup.com/articles/bottom-sheet/)
+- [NN/g: Scrolling and Attention](https://www.nngroup.com/articles/scrolling-and-attention/)
+- [Material Design 3: Bottom sheets](https://m3.material.io/components/bottom-sheets/overview)
+- [Material Design 3: Side sheets](https://m3.material.io/components/side-sheets/overview)
+- [Material Design 3: Dialogs](https://m3.material.io/components/dialogs/overview)
+- [Apple Human Interface Guidelines: Sheets](https://developer.apple.com/design/human-interface-guidelines/sheets)
+- [Apple Human Interface Guidelines: Tab views](https://developer.apple.com/design/human-interface-guidelines/tab-views)
+- [Apple Human Interface Guidelines: Disclosure controls](https://developer.apple.com/design/human-interface-guidelines/disclosure-controls)
+- [Apple Human Interface Guidelines: Modality](https://developer.apple.com/design/human-interface-guidelines/modality)
+- [MDN: The details element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details)
+- [MDN: The table element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table)
+- [MDN: The dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
+- [MDN: The ol element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/ol)
+- [MDN: The time element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/time)
+- [MDN: CSS scroll snap](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap)
+- [MDN: Creating CSS carousels](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Overflow/Carousels)
+- [MDN: aspect-ratio](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio)
+- [MDN: flex-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/flex-wrap)
+- [web.dev: Well-controlled scrolling with CSS Scroll Snap](https://web.dev/articles/css-scroll-snap)
+- [web.dev: Optimize Cumulative Layout Shift](https://web.dev/articles/optimize-cls)
+- [Every Layout: The Stack](https://every-layout.dev/layouts/stack/)
+- [Every Layout: The Sidebar](https://every-layout.dev/layouts/sidebar/)
+- [Every Layout: The Switcher](https://every-layout.dev/layouts/switcher/)
+- [Every Layout: Layouts](https://every-layout.dev/layouts/)

@@ -13,6 +13,8 @@ import { BlogPostTitleMeta } from "@/components/blog/BlogPostTitleMeta";
 import { BlogToc } from "@/components/blog/BlogToc";
 import { BlogTocMobile } from "@/components/blog/BlogTocMobile";
 import { BlogTagBadge } from "@/components/blog/BlogTagBadge";
+import { LayoutDemo } from "@/components/blog/LayoutDemo";
+import { LayoutTypeDemo } from "@/components/blog/LayoutTypeDemo";
 import { ReadingResume } from "@/components/blog/ReadingResume";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
 import { SeriesNav } from "@/components/blog/SeriesNav";
@@ -152,7 +154,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <MDXRemote
                 source={post.content}
                 options={mdxOptions}
-                components={blogPostMdxComponents}
+                components={{
+                  ...blogPostMdxComponents,
+                  LayoutDemo,
+                  LayoutTypeDemo,
+                }}
               />
               {seriesToc ? (
                 <div className="not-prose border-border/40 mt-10 flex flex-col gap-4 border-t pt-6">

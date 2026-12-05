@@ -1,0 +1,551 @@
+---
+title: "Page Layouts: The Patterns Behind Every Screen, and How to Ask AI for Them"
+description: "A reference for ten page layout patterns: single column, sidebar and content, split screen, app shell, list-detail, feed, supporting pane, full-bleed, sticky bars, and off-canvas drawers. Each has a demo, when to use it, real examples, key terms, and a copyable prompt."
+date: "2026-12-05"
+tags: ["css", "tailwind", "layout"]
+featured: false
+draft: false
+series: "ui-layout"
+part: 4
+---
+
+A grid tells you how to divide space. It does not tell you what the page is for. Before you pick columns, you pick a page layout: one reading column, a sidebar with content, a list beside a detail view, or an app frame around a work area. Name that pattern in your prompt, and an AI tool starts from the right shape.
+
+This is part 4 of **UI Layout, Explained**. [Part 1](/blog/layout-grid-basics) covers grid words, [part 2](/blog/layout-grid-types) covers grid layout types, and [part 3](/blog/layout-hierarchy-and-spacing) covers hierarchy and spacing. This part covers the page as a whole. The [holy grail layout](/blog/layout-grid-types#holy-grail-layout) is already in part 2, so it is not repeated here.
+
+## Quick jump
+
+- [Single column](#single-column): one readable column.
+- [Sidebar and content](#sidebar-and-content): navigation or filters beside the main column.
+- [Split screen](#split-screen): two halves of the screen, side by side.
+- [App shell](#app-shell): a persistent top bar and side navigation around a work area.
+- [List-detail](#list-detail): a list beside the selected item's details.
+- [Feed](#feed): an endless stream of similar items.
+- [Supporting pane](#supporting-pane): main content plus a pane of related tools.
+- [Full-bleed and breakout](#full-bleed-and-breakout): images wider than the text column.
+- [Sticky header and footer](#sticky-header-and-footer): bars that stay while content scrolls.
+- [Off-canvas drawer](#off-canvas-drawer): a panel that slides in over the page.
+
+## Which page layout should you pick
+
+Start from what people do on the page. Find the row that matches.
+
+| If you need…                                       | Pick                                                           | On a phone it usually…                         |
+| -------------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------- |
+| Long reading with one path through                 | [Single column](#single-column)                                | Fills the width, minus small margins           |
+| Navigation, filters, or a table of contents nearby | [Sidebar and content](#sidebar-and-content)                    | Moves the sidebar into a menu or above content |
+| One task beside a visual, like sign-in             | [Split screen](#split-screen)                                  | Keeps the task, drops or moves the visual      |
+| An app people switch around in all day             | [App shell](#app-shell)                                        | Uses a bottom bar or a drawer for navigation   |
+| To browse a list and open items                    | [List-detail](#list-detail)                                    | Shows the list, then the detail with Back      |
+| An endless stream of similar items                 | [Feed](#feed)                                                  | Stacks items in one full-width column          |
+| Main content plus related tools or information     | [Supporting pane](#supporting-pane)                            | Moves the pane below, or into a bottom sheet   |
+| Big images inside a text page                      | [Full-bleed and breakout](#full-bleed-and-breakout)            | Images go edge to edge, text keeps its margins |
+| Navigation or one action always in reach           | [Sticky header and footer](#sticky-header-and-footer)          | A short top bar, sometimes a bottom action bar |
+| Navigation hidden until someone asks for it        | [Off-canvas drawer](#off-canvas-drawer)                        | Slides in over the page                        |
+| Header, footer, navigation, main, and a sidebar    | [Holy grail layout](/blog/layout-grid-types#holy-grail-layout) | Stacks into one column                         |
+
+Real products combine patterns. A docs site is often a sticky header, a sidebar, and a single reading column. An email app is an app shell with a list-detail inside. Describe each layer.
+
+Each section below has the same parts: what the pattern is, a demo, when to use it and when not to, real examples, key terms, and a prompt template. The demos show a wide screen and a phone side by side, in this site's colors. "Seen on" examples were measured in December 2026 at 1280px and 375px wide. "Documented in" links go to design system guidance where no public page could be checked. Pages can change later.
+
+## Single column
+
+**What it is.** One column of content, centered, with a capped width. Everything reads top to bottom. It is the default for articles, forms, and checkout flows.
+
+The cap matters more than the column. web.dev cites the typographic rule that 45 to 75 characters per line is comfortable, with 66 often called ideal. It recommends capping width in characters, not pixels, so the cap follows the user's text size. WCAG's level AAA criterion on visual presentation includes a line width of no more than 80 characters. Part 6 of this series covers type in depth.
+
+<PageLayoutDemo variant="single-column" />
+
+**Use it when**
+
+- People read from top to bottom: an article, a guide, a changelog.
+- People complete one task: a sign-up form, a checkout, a settings change.
+- The screen is narrow. On phones almost every page becomes a single column.
+
+**Avoid it when**
+
+- People jump between many pages. Add a [sidebar](#sidebar-and-content).
+- People compare items side by side. Use a grid or a table.
+
+**Seen on**
+
+- [overreacted.io: A Chain Reaction](https://overreacted.io/a-chain-reaction/): one centered 632px column with no sidebars, about 72 to 81 characters per line at 16px. That is at the upper end of the usual range.
+
+**Key terms**
+
+- **Line length (measure)**: how many characters fit on one line.
+- **Max width**: the widest the column may grow. Best set in characters, such as "66 characters".
+- **Centered container**: the column sits in the middle, with equal space on both sides.
+- **Page margins**: the space between the column and the screen edge on small screens.
+
+**Prompt template**
+
+```plain
+Build [page] as a single centered column.
+- Body text column: max width 66 characters, centered. Wider media may span up to 960px.
+- Page margins: 16px on phones, 24px on tablets.
+- One reading order from top to bottom. No sidebars.
+- Use header, main, and footer landmarks.
+```
+
+## Sidebar and content
+
+**What it is.** A narrow sidebar beside a wider main column. The sidebar holds navigation, filters, or a table of contents. The main column holds the content. If you also need a header, a footer, and a second sidebar, that is the [holy grail layout](/blog/layout-grid-types#holy-grail-layout).
+
+web.dev's "sidebar says" example gives the sidebar a minimum of 150px and a maximum of 25% of the width, and the main column takes the rest. Every Layout argues for a content-based switch, not a device-based one: the two stack when the main column would get no wider than half the container.
+
+NN/g says vertical navigation fits broad or growing site structures, but takes more space than a top bar. Keep it left-aligned, start labels with the key words, and keep it visible. Apple's guidelines put the sidebar on the leading side, let people hide it but not hide it by default, and suggest no more than two levels of hierarchy in it.
+
+<PageLayoutDemo variant="sidebar" />
+
+**Use it when**
+
+- Docs, settings, or a help center have many sections people move between.
+- A product catalog needs filters next to results.
+- A long article needs an "on this page" list.
+
+**Avoid it when**
+
+- The site has only a few top-level pages. A top bar is enough.
+- The sidebar would hold more than two levels. Use a [list-detail](#list-detail) or split view instead.
+
+**Seen on**
+
+- [Every Layout: The Sidebar](https://every-layout.dev/layouts/sidebar/): a 305px column with the navigation on the left, and the main column beside it.
+- [React: Quick Start](https://react.dev/learn): a 336px navigation sidebar beside the main column, under a 64px sticky top bar. On a phone the sidebar moves behind a Menu button.
+
+**Key terms**
+
+- **Sidebar**: a narrow column beside the main content. Usually fixed width.
+- **Leading side**: the side where reading starts. Left in English, right in Arabic.
+- **Min and max width**: limits that keep the sidebar usable on any screen.
+- **Collapse point**: where the two columns stack or the sidebar moves into a menu. Best tied to the space available, not to a device.
+- **Sticky sidebar**: a sidebar that stays in view while the main column scrolls.
+
+**Prompt template**
+
+```plain
+Build [page] with a sidebar and content layout.
+- Sidebar on the leading side: 240px wide (min 200px, max 25%). Main column takes the rest, with 32px between them.
+- The sidebar holds [navigation / filters / table of contents], max two levels. It is sticky below the header.
+- When the main column would be narrower than 600px, move the sidebar into a menu button in the header.
+- Use nav (with an aria-label) for the sidebar and main for the content.
+```
+
+## Split screen
+
+**What it is.** The screen divided into two side-by-side halves, each with its own content. Typical uses are sign-in and sign-up pages, with a form on one side and an image, a testimonial, or a product preview on the other. The halves can be equal or uneven, such as 40/60.
+
+No standards body defines split screen as a pattern. It is a common convention, so treat the guidance below as rules of thumb.
+
+<PageLayoutDemo variant="split" />
+
+**Use it when**
+
+- There is one short task, plus something that supports it, such as social proof.
+- Two things deserve equal weight, such as two choices to pick from.
+
+**Avoid it when**
+
+- Content is long. Two halves that scroll separately are confusing.
+- The second half is decoration that would push the task down on a phone.
+
+**Seen on**
+
+- [Netlify sign-in](https://app.netlify.com/login): two equal 583px halves, the form on one side and a promo panel on the other. On a phone only the form shows.
+- [Supabase sign-in](https://supabase.com/dashboard/sign-in): the form takes 501px and a testimonial panel takes 780px. On a phone the testimonial is hidden.
+
+**Key terms**
+
+- **50/50 split**: two equal halves.
+- **Asymmetric split**: uneven halves, such as 40/60.
+- **Full height**: each half is as tall as the screen. On phones, use the dynamic viewport height, so browser bars do not cut it off.
+- **Stacking order**: which half comes first when the halves stack. Usually the task.
+
+**Prompt template**
+
+```plain
+Build a sign-in page as a split screen.
+- Desktop (1024px+): two halves, form 40% on the leading side, image or testimonial 60%. Both full screen height.
+- The form half centers a 360px wide form.
+- Below 1024px: show only the form, full width. The image half is not loaded on phones.
+- The image is decorative: empty alt text. The page has one h1 in the form half.
+```
+
+## App shell
+
+**What it is.** A persistent frame around a work area: a top bar across the page, side navigation on the leading side, and a content area that changes per page. It is the layout of most dashboards, admin panels, and SaaS products.
+
+Carbon Design System calls this the UI shell: a header, a left panel for product navigation, and an optional right panel for system-level actions. Its header spans the full width and stays throughout the product. On small screens, header links move into the left panel behind a menu button. Carbon also recommends a "skip to main content" link as the first focusable element, so keyboard users can skip the navigation.
+
+Material's navigation drawer guidance shows the same split by size: a standard drawer on large screens and a modal drawer on phones and small tablets. Since the May 2025 Material 3 Expressive update, Material recommends an expanded navigation rail instead of the drawer. NN/g's research says not to hide navigation on desktop.
+
+<PageLayoutDemo variant="app-shell" />
+
+**Use it when**
+
+- People move between sections many times per session: projects, settings, reports.
+- The product is an application, not a site you read once.
+
+**Avoid it when**
+
+- You build a marketing site or a blog. The app frame wastes space there.
+- The product has two or three screens. A simple top bar is enough.
+
+**Seen on**
+
+- [Grafana Play](https://play.grafana.org/): a 320px side navigation, a fixed 48px top bar, and a sticky toolbar above the dashboard. On a phone, a "Main menu" button opens the navigation as a dialog.
+
+**Documented in**
+
+- [Carbon Design System: UI shell header](https://carbondesignsystem.com/components/UI-shell-header/usage/)
+- [Material Design 3: Navigation drawer](https://m3.material.io/components/navigation-drawer/overview)
+
+**Key terms**
+
+- **App shell**: the persistent frame of an app. In progressive web apps the same term also means the cached skeleton of the interface, which is a different idea.
+- **Top bar (app bar)**: the bar across the top with the product name, search, and account.
+- **Side navigation**: the list of sections on the leading side.
+- **Navigation rail**: a narrow strip of icons with short labels, used on medium screens.
+- **Work area**: the part of the screen that changes from page to page.
+- **Skip link**: a link at the very start of the page that jumps to the main content.
+
+**Prompt template**
+
+```plain
+Build the app shell for [product].
+- Top bar: 56px high, full width, sticky. Product name on the leading side, search in the middle, account menu on the trailing side.
+- Side navigation: 240px on desktop (1200px+), an 80px icon rail with labels on tablets (600 to 1199px). On phones, a bottom bar with up to 5 destinations.
+- Work area fills the rest and scrolls on its own. The shell does not move.
+- First focusable element is a "Skip to main content" link. Landmarks: header, nav (labelled), main.
+```
+
+## List-detail
+
+**What it is.** A list of items on one side, and the selected item's details on the other. Material's examples are parent-child pairs: an inbox and an email, conversations and a message, files and a folder, settings and a category. Apple calls the same idea a split view. Mail uses two panes, and Keynote uses three.
+
+Material gives clear rules by screen size. Compact screens (under 600dp) show one pane at a time. Medium screens (600 to 839dp) show one pane (recommended) or two. Expanded screens (840dp and up) show both. A Back button appears only in the single-pane view, and a selected state appears only in the two-pane view. Detail views should keep their scroll position.
+
+<PageLayoutDemo variant="list-detail" />
+
+**Use it when**
+
+- People scan many items and open them one at a time: email, chat, tickets, files, contacts.
+- People switch quickly between items without losing their place.
+
+**Avoid it when**
+
+- Items have little to show in a detail view. A plain list is enough.
+- The detail needs the full width, like a document editor. Open it as its own page.
+
+**Documented in**
+
+- [Material Design 3: List-detail](https://m3.material.io/foundations/layout/canonical-examples/list-detail): panes per breakpoint, back button and selection rules, and keeping state.
+- [Apple Human Interface Guidelines: Split views](https://developer.apple.com/design/human-interface-guidelines/split-views): keep the current selection highlighted in each pane, and set reasonable minimum and maximum pane sizes.
+- [Android Developers: Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts): what to show when the window grows or shrinks.
+
+**Key terms**
+
+- **List pane / detail pane**: the two halves of the layout.
+- **Selection state**: the highlight that shows which item the detail belongs to.
+- **Empty state**: what the detail pane shows when nothing is selected.
+- **Single-pane / two-pane**: one view at a time, or both side by side.
+- **Split view**: Apple's name for a layout of adjacent panes.
+
+**Prompt template**
+
+```plain
+Build [inbox / tickets / contacts] as a list-detail layout.
+- 840px and wider: list pane 360px on the leading side, detail pane fills the rest. Highlight the selected item in the list.
+- Below 840px: one pane at a time. Tapping an item opens the detail with a Back button. No selection highlight in this mode.
+- When nothing is selected, the detail pane shows an empty state with a short hint.
+- Each item has its own URL, so Back, refresh, and sharing work. Keep the list's scroll position when returning.
+```
+
+## Feed
+
+**What it is.** A long, scrolling stream of similar items, such as posts, stories, or activity. Material describes the feed as a grid of cards or list items for quick browsing. On compact screens it stacks into one full-width column. On larger screens it can add columns.
+
+The WAI-ARIA Authoring Practices define a feed as a section that loads new articles as the user scrolls. Each item is an article, and the guide recommends Page Down and Page Up to move between articles.
+
+NN/g notes that infinite scrolling lowers effort and suits flat streams of equally relevant content, like social media. It also lists the costs: people cannot reach the footer, keyboard users must tab through everything, and without a loading indicator people may think they reached the end. For some sites, pagination or a Load More button is better.
+
+<PageLayoutDemo variant="feed" />
+
+**Use it when**
+
+- Content keeps arriving and each item is about equally relevant: social posts, news, activity logs.
+- People browse rather than search for one item.
+
+**Avoid it when**
+
+- People look for a specific item, or compare items. Use search, filters, and pagination.
+- The footer holds important links. A feed that never ends hides them.
+
+**Seen on**
+
+- [Mastodon: Explore](https://mastodon.social/explore): a 598px column marked as a feed, holding 40 article elements, beside a 288px navigation column.
+
+**Key terms**
+
+- **Feed**: a list of articles that loads more as you scroll.
+- **Infinite scroll**: new items load automatically near the end.
+- **Load More button**: new items load only when the user asks.
+- **Pagination**: content split into numbered pages.
+- **Loading indicator**: a visible sign that more items are coming.
+
+**Prompt template**
+
+```plain
+Build [activity / posts] as a feed.
+- One column, max width 600px, centered. Each item is an article with author, time, and content.
+- Load 20 items at a time with a "Load more" button, plus a visible loading indicator. Do not hide the footer.
+- Mark the list as a feed with article items, and keep the user's place when new items load.
+- On screens 840px and wider, [keep one column for text posts / use 2 to 3 columns for image cards].
+```
+
+## Supporting pane
+
+**What it is.** The main content takes most of the width, and a narrower pane shows information or tools that relate to it. Material lists document editing and commenting, productivity tools, and media browsing as typical uses. Android's guidance puts the main area at about two thirds of the window.
+
+The difference from a sidebar is the content. A sidebar usually navigates to other pages. A supporting pane is about the thing on screen right now. Material says to use it when the secondary content only makes sense next to the primary content. For a parent-child relationship, use list-detail instead.
+
+On large screens Material places the pane on the leading or trailing side at a fixed 360dp. On compact and medium screens the pane moves below the main content. On phones a bottom sheet can keep the focus on the main content.
+
+<PageLayoutDemo variant="supporting-pane" />
+
+**Use it when**
+
+- A document needs comments, an outline, or properties beside it.
+- A video or article needs related items, notes, or a transcript beside it.
+
+**Avoid it when**
+
+- The pane would hold site navigation. That is a [sidebar](#sidebar-and-content).
+- Each item in the pane opens its own detail view. That is [list-detail](#list-detail).
+
+**Seen on**
+
+- [YouTube watch page](https://www.youtube.com/watch?v=aircAruvnKk): the video column is 896px and the related videos pane is 368px at 1280px wide.
+
+**Documented in**
+
+- [Material Design 3: Supporting pane](https://m3.material.io/foundations/layout/canonical-examples/supporting-pane)
+
+**Key terms**
+
+- **Primary (focus) pane**: the main content.
+- **Supporting pane**: the narrower pane with related tools or information.
+- **Inspector**: a supporting pane that shows properties of the selected object.
+- **Bottom sheet**: a panel that slides up from the bottom on phones.
+- **Trailing side**: the side where reading ends. Right in English.
+
+**Prompt template**
+
+```plain
+Build [editor / viewer] with a supporting pane.
+- 1200px and wider: main content flexible, supporting pane 360px on the trailing side with [comments / details / related items].
+- 600 to 1199px: the pane moves below the main content.
+- Under 600px: the pane opens as a bottom sheet from a button. The main content stays in view.
+- The pane is a labelled complementary region (aside). It can be closed, and the choice is remembered.
+```
+
+## Full-bleed and breakout
+
+**What it is.** Text stays in a readable column, while chosen elements break out of it. A **full-bleed** image runs from screen edge to screen edge. A **breakout** element is wider than the text, but not full width. Product pages and photo essays use both.
+
+These are industry terms, not standards. The clean technique is one grid with named column regions, such as "full", "wide", and "content", so each element picks its width. MDN documents the named grid lines that make this possible. The rule of thumb that matters most: never let body text go full width.
+
+<PageLayoutDemo variant="full-bleed" />
+
+**Use it when**
+
+- A text page needs big moments: a hero image, a chart, a photo, a quote.
+- A product page alternates text and edge-to-edge media.
+
+**Avoid it when**
+
+- Every block breaks out. The page loses its rhythm.
+- The element is text. Long lines are hard to read.
+
+**Seen on**
+
+- [Apple iPhone](https://www.apple.com/iphone/): 13 images and sections span the full 1280px, while section headings sit in a 1120px column.
+
+**Key terms**
+
+- **Full-bleed**: from one screen edge to the other, with no margins.
+- **Breakout**: wider than the text column, narrower than the screen.
+- **Content column**: the readable column most elements use.
+- **Named grid lines**: names for column edges, so elements can be placed by name.
+- **Horizontal overflow**: content wider than the screen, which causes sideways scrolling. Avoid it.
+
+**Prompt template**
+
+```plain
+Lay out [article / product page] with full-bleed and breakout regions.
+- One page grid with three regions: content (max 680px), wide (content plus 120px on each side), and full (edge to edge).
+- Body text always uses the content region. Images and charts may use wide or full.
+- Full-bleed images keep their aspect ratio and have width and height set, so nothing jumps while loading.
+- No horizontal scrolling at any width, down to 320px.
+```
+
+## Sticky header and footer
+
+**What it is.** Bars that stay in place while the content scrolls. A **sticky header** keeps navigation and search in reach. A **sticky footer** can mean two things: a bar pinned to the bottom of the screen, such as an action bar or a phone tab bar, or a page footer that stays at the bottom when the page is short. web.dev calls the second one the pancake stack.
+
+NN/g says sticky headers help when they are small, high in contrast, and have little motion. It suggests a partially persistent header, one that comes back when the user scrolls up, and asks whether the header is needed at all, since it takes space on every page. MDN notes that a sticky element sticks within its nearest scrolling ancestor, so a wrapper that clips its overflow can stop it from sticking.
+
+One accessibility rule matters here. WCAG 2.2 says a focused element must not be entirely hidden by content the author added. Sticky bars can cover the item a keyboard user just moved to.
+
+<PageLayoutDemo variant="sticky" />
+
+**Use it when**
+
+- People use navigation or search often while reading long pages.
+- A phone screen has one main action that should always be reachable, like "Add to cart".
+
+**Avoid it when**
+
+- The bar is tall. On phones it can take a big share of the screen.
+- More than one bar stacks at the top, plus a bottom bar. Little room is left for content.
+
+**Seen on**
+
+- [React: Quick Start](https://react.dev/learn): a 64px sticky top bar.
+- [Tailwind CSS docs](https://tailwindcss.com/docs/responsive-design): a 57px fixed top bar.
+- [YouTube on a phone](https://m.youtube.com/): a 57px fixed bottom bar with Home, Shorts, and You.
+- [Bluesky on a phone](https://bsky.app/): a 62px fixed bottom bar with sign-up and sign-in when signed out.
+
+**Key terms**
+
+- **Sticky**: scrolls normally until it reaches an edge, then stays there.
+- **Fixed**: always stays in the same place on screen, taken out of the page flow.
+- **Partially persistent header**: hides on scroll down, comes back on scroll up.
+- **Content-to-chrome ratio**: how much of the screen is content compared with bars and controls.
+- **Scroll padding**: space reserved at the top when jumping to a link or focusing an element, so the sticky bar does not cover it.
+- **Safe area**: the part of a phone screen not covered by the notch or the home indicator.
+
+**Prompt template**
+
+```plain
+Add a sticky header [and a bottom action bar] to [page].
+- Header: 56px high, sticky at the top, solid background with strong contrast against content.
+- On phones, the header hides on scroll down and returns on scroll up. Respect reduced motion: no slide animation, just show or hide.
+- [Bottom action bar: 64px, fixed to the bottom on phones only, holds the main action, respects the safe area.]
+- Add scroll padding equal to the header height, so focused items and anchor targets are never hidden behind it.
+```
+
+## Off-canvas drawer
+
+**What it is.** A panel that lives off-screen and slides in over the page when asked, usually for navigation on phones. Material calls it a modal navigation drawer and uses it on compact and medium screens, with a standard drawer on large screens. After the 2025 Expressive update, Material recommends an expanded navigation rail, which can also be modal, for the same job.
+
+Hiding navigation has a cost. In NN/g's study, hidden navigation cut discoverability almost in half. People used it less, and later in the task. NN/g's advice: on desktop, show the navigation. On phones, show up to four top-level links as visible links. With more than that, hiding some is reasonable.
+
+A drawer that covers the page behaves like a modal dialog. The WAI-ARIA Authoring Practices list the rules: the page behind is inert, focus moves into the dialog, Tab stays inside it, Escape closes it, and focus returns to the button that opened it. For a panel that simply expands in the page without covering it, the disclosure pattern applies instead: one button that shows and hides it.
+
+<PageLayoutDemo variant="drawer" />
+
+**Use it when**
+
+- A phone layout has more than four top-level destinations.
+- Secondary content, such as filters or a cart, should open on demand.
+
+**Avoid it when**
+
+- The screen is wide enough to show navigation. Show it.
+- There are four or fewer destinations. Show them as visible links or a bottom bar.
+
+**Seen on**
+
+- [GitHub Docs on a phone](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git): the Menu button reports its expanded state, focus moves to "Close menu", the main content becomes inert, and Escape closes the menu and returns focus to the button.
+- [Tailwind CSS docs on a phone](https://tailwindcss.com/docs/responsive-design): the navigation opens as a full-screen modal dialog. Escape closes it and returns focus.
+- [Apple iPhone on a phone](https://www.apple.com/iphone/): the Menu opens a modal dialog and the page behind becomes inert.
+
+**Key terms**
+
+- **Off-canvas**: positioned outside the visible screen until opened.
+- **Modal**: blocks the rest of the page until closed.
+- **Scrim (backdrop)**: the dimmed layer behind a modal panel.
+- **Inert**: content that cannot be focused or clicked while the drawer is open.
+- **Focus trap**: Tab and Shift+Tab stay inside the open drawer.
+- **Expanded state**: the button announces whether the panel is open or closed.
+
+**Prompt template**
+
+```plain
+Build a navigation drawer for phones (under 840px). On wider screens, show the navigation as a visible sidebar instead.
+- A menu button in the header (at least 44px) announces its expanded state and opens the drawer from the leading side, 80% of the screen width, max 320px.
+- While open: a scrim covers the page, the page behind is inert, focus moves to the first link, and Tab stays inside.
+- Escape, the close button, and a tap on the scrim close it. Focus returns to the menu button.
+- Use the native dialog element if possible. Respect reduced motion: no slide, just show.
+```
+
+## Before you send the prompt
+
+Every page layout prompt gets better with the same details.
+
+- **Name the pattern.** Use the names on this page, and say how patterns combine, such as "app shell with a list-detail inside".
+- **Describe each region.** What it holds, and whether its width is fixed or flexible, with minimums and maximums.
+- **Say what changes with size.** Material's breakpoint names are a good shared language: compact (under 600), medium (600 to 839), expanded (840 and up), and large (1200 and up). Material measures in dp. On the web, use the same numbers in CSS pixels.
+- **Plan navigation on phones.** Up to four links visible, more behind a menu. Never hide navigation on desktop.
+- **Name the landmarks.** header, nav (labelled if there is more than one), main, aside, and footer.
+- **Say what is sticky,** how tall it is, and add scroll padding so it never hides the focused item.
+- **Give keyboard behavior** for anything that opens over the page: focus in, Tab stays inside, Escape closes, focus returns.
+- **Check reflow.** At 320px wide nothing scrolls sideways, which is what WCAG 2.2 asks for.
+
+**Starter prompt**
+
+```plain
+Build [screen] in [stack]. Use the existing design tokens. No new dependencies.
+
+Pattern
+- [App shell] with a [list-detail] inside. [Sticky header], navigation in a [drawer] on phones.
+
+Regions
+- [Region]: holds [content], width [fixed 240px / flexible, min 320px].
+- [Region]: holds [content], width [...].
+
+Sizes
+- Under 600px: [one pane, bottom bar or drawer].
+- 600 to 839px: [one pane or two, navigation rail].
+- 840px and up: [two panes, visible navigation].
+
+Accessibility
+- Landmarks: header, nav (labelled), main, aside, footer. A "Skip to main content" link comes first.
+- Anything that opens over the page traps focus, closes with Escape, and returns focus.
+- Sticky bars never cover the focused element. No horizontal scrolling at 320px.
+```
+
+Next, part 5 goes one level down: section and component patterns inside these pages.
+
+## References
+
+- [Material Design 3: List-detail](https://m3.material.io/foundations/layout/canonical-examples/list-detail)
+- [Material Design 3: Supporting pane](https://m3.material.io/foundations/layout/canonical-examples/supporting-pane)
+- [Material Design 3: Feed](https://m3.material.io/foundations/layout/canonical-examples/feed)
+- [Material Design 3: Breakpoints](https://m3.material.io/foundations/layout/breakpoints)
+- [Material Design 3: Navigation drawer](https://m3.material.io/components/navigation-drawer/overview)
+- [Android Developers: Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts)
+- [web.dev: Ten modern layouts in one line of CSS](https://web.dev/articles/one-line-layouts)
+- [web.dev: Macro layouts](https://web.dev/learn/design/macro-layouts)
+- [web.dev: Typography](https://web.dev/learn/design/typography)
+- [Every Layout: The Sidebar](https://every-layout.dev/layouts/sidebar/)
+- [Apple Human Interface Guidelines: Sidebars](https://developer.apple.com/design/human-interface-guidelines/sidebars)
+- [Apple Human Interface Guidelines: Split views](https://developer.apple.com/design/human-interface-guidelines/split-views)
+- [Carbon Design System: UI shell header](https://carbondesignsystem.com/components/UI-shell-header/usage/)
+- [NN/g: Hamburger Menus and Hidden Navigation Hurt UX Metrics](https://www.nngroup.com/articles/hamburger-menus/)
+- [NN/g: Sticky Headers: 5 Ways to Make Them Better](https://www.nngroup.com/articles/sticky-headers/)
+- [NN/g: Left-Side Vertical Navigation on Desktop](https://www.nngroup.com/articles/vertical-nav/)
+- [NN/g: Infinite Scrolling: When to Use It, When to Avoid It](https://www.nngroup.com/articles/infinite-scrolling-tips/)
+- [WAI-ARIA APG: Dialog (Modal) pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- [WAI-ARIA APG: Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
+- [WAI-ARIA APG: Feed pattern](https://www.w3.org/WAI/ARIA/apg/patterns/feed/)
+- [WAI-ARIA APG: Landmark regions](https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/)
+- [MDN: position](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position)
+- [MDN: Structuring documents](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents)
+- [MDN: Grid layout using named grid lines](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_layout_using_named_grid_lines)
+- [MDN: The dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog)
+- [WCAG 2.2: Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+- [WCAG 2.2: Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
+- [WCAG 2.2: Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)

@@ -52,7 +52,7 @@ export const BLOG_TOPICS: readonly BlogTopic[] = [
   {
     slug: "css-web",
     label: "CSS & Web",
-    matchTags: ["css", "fonts", "tailwind"],
+    matchTags: ["css", "fonts", "tailwind", "layout"],
   },
   {
     slug: "learning-in-public",

@@ -1,0 +1,850 @@
+---
+title: "Typography and Scale: Sizes, Spacing, and Readability, and How to Ask AI for Them"
+description: "A reference for text in an interface: base size, type scale and ratios, line height, line length, font pairing, weights, letter spacing, headings, fluid type, tabular numbers, text in buttons and forms, dark-mode text, and accessibility. Each topic has a demo, good defaults, real examples, key terms, and a copyable prompt."
+date: "2026-12-05"
+tags: ["css", "tailwind", "layout"]
+featured: false
+draft: false
+series: "ui-layout"
+part: 6
+---
+
+Almost every screen is mostly text. When AI builds a page and it looks "off", the cause is usually not the layout. It is the text: a line that is too long, a heading that is only slightly bigger than the body, numbers that do not line up. Each of these has a name and a known good range, and naming it in your prompt is faster than describing a feeling.
+
+This is part 6 of **UI Layout, Explained**. [Part 1](/blog/layout-grid-basics) covers grid words, [part 2](/blog/layout-grid-types) covers grid layout types, [part 3](/blog/layout-hierarchy-and-spacing) covers hierarchy and spacing, [part 4](/blog/layout-page-patterns) covers page layouts, and [part 5](/blog/layout-section-patterns) covers sections and components. Part 3 already explains why size, weight, and color create hierarchy, so this part does not repeat that. It goes into the numbers: how big, how tall, how wide, how tight. For making fonts load quickly, see [How web fonts work](/blog/how-web-fonts-work).
+
+## Quick jump
+
+- [Base size](#base-size): the size of body text, which everything else grows from.
+- [Type scale and ratios](#type-scale-and-ratios): a short list of sizes, built from a ratio.
+- [Line height](#line-height): the space between lines.
+- [Line length](#line-length): how many characters fit on a line.
+- [Font pairing and families](#font-pairing-and-families): which fonts, and how many.
+- [Weights](#weights): regular, medium, bold, and when to use each.
+- [Letter spacing](#letter-spacing): tracking for capitals and for large headings.
+- [Headings and body](#headings-and-body): structure, wrapping, and spacing around headings.
+- [Fluid type](#fluid-type): sizes that grow smoothly with the screen.
+- [Numbers and tabular figures](#numbers-and-tabular-figures): aligning digits in tables and dashboards.
+- [Text in UI components](#text-in-ui-components): buttons, labels, hints, and captions.
+- [Dark mode](#dark-mode): how text changes on a dark surface.
+- [Accessibility](#accessibility): resizing, contrast, spacing, and justified text.
+- [Common mistakes](#common-mistakes): what to look for when reviewing.
+
+## What looks wrong, and what to change
+
+Start from what you see. Find the row that matches.
+
+| If you see…                                     | Look at                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------- |
+| Long text is tiring to read on a wide screen    | [Line length](#line-length), then [base size](#base-size)  |
+| A paragraph looks like a solid gray block       | [Line height](#line-height)                                |
+| Headings and body look almost the same          | [Type scale](#type-scale-and-ratios), [weights](#weights)  |
+| The page feels messy, with many different looks | [Pairing](#font-pairing-and-families), [weights](#weights) |
+| Capital-letter labels look cramped              | [Letter spacing](#letter-spacing)                          |
+| A heading wraps and leaves one word on its line | [Headings and body](#headings-and-body)                    |
+| A headline is huge on a phone, or small on a TV | [Fluid type](#fluid-type)                                  |
+| Numbers in a table do not line up               | [Numbers](#numbers-and-tabular-figures)                    |
+| Buttons and forms feel vague or tiny            | [Text in UI components](#text-in-ui-components)            |
+| Dark mode glows, or the text looks thin         | [Dark mode](#dark-mode)                                    |
+| The layout breaks when someone zooms or resizes | [Accessibility](#accessibility)                            |
+
+Typography has fewer hard rules than layout, so this part labels every number by where it comes from. A number marked **Standard** is a requirement or a documented default from a standards body or a design system. A number marked **Rule of thumb** is a range from designers or from our own measurements, and it is a starting point, not a law. WCAG, the Web Content Accessibility Guidelines, is the one place where numbers are requirements.
+
+Each topic below has the same parts: what it is, a demo, good defaults and what to avoid, real examples, key terms, and a prompt template. The demos use this site's fonts and colors. "Seen on" examples were measured in December 2026 at 1280px and 375px wide. "Documented in" links go to design system guidance where no public page could be checked. Pages can change later. Every size in "Seen on" is in CSS pixels, and a line height is shown as a multiple of the font size.
+
+## Base size
+
+**What it is.** The size of body text. Every other size on the page is chosen in relation to it, so it is the first number to settle. It is usually written in rem, a unit equal to the root font size of the page, so that it follows the reader's browser setting.
+
+<TypographyDemo variant="base" />
+
+**Good defaults**
+
+- **Standard:** use sizes relative to the user's default, like rem, not fixed pixels. MDN advises relative values, because pixel sizes do not follow a reader's preferred size. WCAG 1.4.4 requires that text can be resized up to 200% without losing content or function, and WCAG sets no minimum text size of its own.
+- **Rule of thumb:** 16px or more for text people read at length. Butterick's Practical Typography calls 15 to 25 pixels optimal for web body text.
+- **Rule of thumb:** 14px for dense interface text such as tables and sidebars. Material Design 3 builds its type scale on a 14px base, and Carbon's productive type set uses 14px for body text.
+- **Documented:** on iOS, Apple lists 17pt as the default text size and 11pt as the minimum. Points are not pixels, but the pattern holds: the default is larger than the floor.
+- Fonts at the same size can look different. Butterick notes that two typefaces set at the same point size differ visually, so judge by eye, not only by number.
+
+**Avoid**
+
+- Fixed pixel sizes for body text.
+- Body text under about 14px, which is hard to read for long passages.
+- Changing the base size per component. Pick one and derive the rest.
+
+**Seen on**
+
+- [MDN: CSS grid basic concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts), [GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git), and [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): body text at 16px at 1280px wide.
+- [React docs](https://react.dev/learn): 17px body text at 1280px.
+- [Tailwind CSS docs](https://tailwindcss.com/docs/responsive-design): 14px body text, a dense documentation setting.
+- A resize test: we set each page's root font size to 32px instead of 16px. Body text doubled in size on MDN, the Next.js docs, the Tailwind CSS docs, overreacted.io, and Wikipedia. On several other sites it did not change, which suggests their text is sized in fixed pixels.
+
+**Key terms**
+
+- **Base size (body size)**: the size of normal paragraph text.
+- **rem**: a length equal to the root font size. 1rem is 16px unless the user or the page changes it.
+- **px (CSS pixel)**: a fixed unit that does not follow the reader's text size setting.
+- **pt (point)**: a print unit that platform guides like Apple's use. About 1.33 CSS px per point on the web.
+
+**Prompt template**
+
+```plain
+Set the base text size to [16px] in the browser's default unit (rem), so it follows the user's text size setting.
+- Body text: [16px] on pages people read, [14px] only inside dense tables and sidebars.
+- Never go below 12px for any readable text.
+- Define every other size as a step from this base. Do not use fixed pixel font sizes in components.
+- At 200% browser zoom, nothing is cut off or overlaps.
+```
+
+## Type scale and ratios
+
+**What it is.** A type scale is a short list of allowed font sizes. Components pick from the list and never invent a new size. A modular scale builds the list from a base size and a ratio: each step is the one before multiplied by the ratio. The base is usually the body size.
+
+The ratios have musical names, such as major second (1.125), minor third (1.2), major third (1.25), perfect fourth (1.333), perfect fifth (1.5), and golden ratio (1.618). Starting from 16px:
+
+| Ratio                 | Step 1 | Step 2 | Step 3 |
+| --------------------- | ------ | ------ | ------ |
+| 1.125, major second   | 18px   | 20.3px | 22.8px |
+| 1.2, minor third      | 19.2px | 23px   | 27.6px |
+| 1.25, major third     | 20px   | 25px   | 31.3px |
+| 1.333, perfect fourth | 21.3px | 28.4px | 37.9px |
+| 1.5, perfect fifth    | 24px   | 36px   | 54px   |
+| 1.618, golden         | 25.9px | 41.9px | 67.8px |
+
+<TypographyDemo variant="scale" />
+
+**Good defaults**
+
+- **Rule of thumb:** for interface text, pick a ratio between 1.125 and 1.333. Larger ratios, like 1.5, suit marketing pages with big display text.
+- **Rule of thumb:** five to seven sizes cover most products. Design systems with many roles list more: Carbon lists nine. Part 3 covers the NN/g guidance on using few sizes per page.
+- The scale does not have to be a strict ratio. Carbon lists hand-picked sizes: 12, 14, 16, 18, 20, 24, 28, 32, and 36px. Apple's iOS text styles are a hand-picked list too, from 34pt for large titles down to 11pt for the smallest caption.
+- Material Design 3 does use a ratio: its type scale follows the major second ratio from a 14px base.
+- Butterick disagrees with strict ratios: "When your headings look right, they are right. The ratio is irrelevant." Use a ratio to get started and to stay consistent, then adjust by eye.
+
+**Avoid**
+
+- One-off sizes that are not on the list, like 15px in one card and 17px in another.
+- Steps so close that nobody can tell them apart. A 16px and a 17px heading look like a mistake.
+- A huge ratio on a small screen, where the biggest step takes the whole width.
+
+**Seen on**
+
+- [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): a 40px page title over 16px body text.
+- [React docs](https://react.dev/learn): a 40px title, a 28px section heading, and 17px body text.
+- [MDN: CSS grid basic concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): a 40px title and 24px section headings over 16px body text.
+
+**Documented in**
+
+- [Material Design 3: Type scale tokens](https://m3.material.io/styles/typography/type-scale-tokens): 30 type styles, 15 baseline and 15 emphasized, in five roles: display, headline, title, body, and label.
+- [Carbon: Type sets](https://carbondesignsystem.com/elements/typography/type-sets/): a productive set with a 14px base and fixed headings, and an expressive set with a 16px base and headings that change size at breakpoints.
+- [Apple HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography): a table of named text styles with a size and line height each.
+- [A List Apart: More Meaningful Typography](https://alistapart.com/article/more-meaningful-typography/) and [Modular Scale](https://www.modularscale.com/): the idea of a scale built from a base and a ratio.
+
+**Key terms**
+
+- **Type scale**: the list of sizes a design allows.
+- **Modular scale**: a type scale built by repeated multiplication by one ratio.
+- **Ratio**: the multiplier between neighboring steps, like 1.25.
+- **Step**: one position on the scale. Step 0 is the base, step 1 is the next size up.
+- **Text style (role)**: a named size and weight for a job, like "headline" or "label", used by Material and Apple.
+
+**Prompt template**
+
+```plain
+Define a type scale for [product] with a [16px] base and a ratio of [1.25] (major third).
+- Sizes: step -1 (small text), step 0 (body), steps 1 to 5 (headings, largest first).
+- Name them by role: caption, body, subheading, heading, title, display.
+- Every text element uses one of these sizes. No one-off font sizes.
+- Show a table of role, size in rem, size in px, weight, and line height.
+- If a size looks wrong next to its neighbors, say so instead of silently changing the ratio.
+```
+
+## Line height
+
+**What it is.** The distance from one line of text to the next, measured baseline to baseline. Designers call it leading. In CSS it is set as a plain number, a multiple of the font size, so it scales with the text.
+
+<TypographyDemo variant="line-height" />
+
+**Good defaults**
+
+- **Standard:** WCAG 1.4.12 requires that content still works when a reader sets line height to 1.5 times the font size. Your layout must not clip or overlap at that value. The AAA criterion 1.4.8 asks for at least 1.5 within paragraphs.
+- Butterick recommends 120 to 145% of the point size for body text, and a plain number rather than a fixed length in CSS. MDN also prefers a plain number, and says the default value "normal" is roughly 1.2.
+- web.dev shows 1.65 for an article column of about 66 characters, and 2 for a short blockquote of about 45. Its rule: shorter lines can take taller line height.
+- **Rule of thumb:** 1.4 to 1.6 for body text, and 1.1 to 1.3 for headings. Large text needs relatively less space than small text.
+- Apple's guidance: use loose leading for wide columns, tight leading only where height is limited, and avoid tight leading when text runs three or more lines.
+
+**Avoid**
+
+- A fixed length such as 24px for line height on text that can grow. It does not scale with the text.
+- The same line height for body text and for large headings.
+- Tight line height on multi-line paragraphs, or double spacing everywhere.
+
+**Seen on**
+
+- [MDN: CSS grid basic concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): 16px body text at 1.75.
+- [GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git): 16px at 1.6.
+- [React docs](https://react.dev/learn): 17px body text at 1.76, with a 1.25 line height on the 40px title.
+- [Tailwind CSS docs](https://tailwindcss.com/docs/responsive-design): 14px at 2.0, a tall setting for small text.
+- [Butterick's Practical Typography: Line length](https://practicaltypography.com/line-length.html): 21.8px at 1.45, an example of a larger size with tighter leading.
+- Headlines: the Vercel and Linear home pages use 1.0 for their 64px headings, and Stripe uses 1.15 at 48px.
+
+**Key terms**
+
+- **Line height (leading)**: the vertical distance between baselines of consecutive lines.
+- **Unitless line height**: a number without a unit, like 1.5. It multiplies the element's own font size.
+- **Baseline**: the line the letters sit on.
+
+**Prompt template**
+
+```plain
+Set line height as unitless numbers, never as fixed pixel values.
+- Body text: [1.6]. Small text (12 to 14px): [1.5].
+- Headings: [1.2] for h3 and h4, [1.1] for h1 and h2.
+- Narrow columns can be a little taller, wide columns a little tighter.
+- The layout must still work when a user overrides line height to 1.5: no clipped or overlapping text, and no fixed-height boxes around text.
+```
+
+## Line length
+
+**What it is.** The number of characters on one line, also called the measure. Eyes need to find the start of the next line after each line ends. Lines that are too long make that jump hard. Lines that are too short break the text into fragments.
+
+<TypographyDemo variant="measure" />
+
+**Good defaults**
+
+- **Standard:** WCAG 1.4.8 (AAA) asks for a line width of no more than 80 characters, or 40 for Chinese, Japanese, and Korean.
+- Butterick: 45 to 90 characters, or two to three alphabets, and measure in characters, not inches.
+- web.dev cites Bringhurst: 45 to 75 characters, with 66 as ideal, and 40 to 50 for multi-column text. It sets the width in the ch unit, which is about one character wide, instead of pixels.
+- **Rule of thumb:** aim for 50 to 75 characters, and cap the text column so it never grows past that on a wide screen. On phones the screen itself limits the width.
+
+**Avoid**
+
+- Paragraphs that stretch across a full 1440px window.
+- Setting the width of the text in fixed pixels. A bigger font then fits fewer characters.
+- Squeezing text into a narrow column of 20 to 30 characters without a reason, for example next to a large image.
+
+**Seen on**
+
+Counts are the characters in a body paragraph divided by the lines it wrapped into at 1280px, so they are approximate.
+
+- [Tailwind CSS docs](https://tailwindcss.com/docs/responsive-design): about 72 characters per line.
+- [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): about 73.
+- [React docs](https://react.dev/learn): about 74.
+- [MDN: CSS grid basic concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): about 75.
+- [Butterick's Practical Typography: Line length](https://practicaltypography.com/line-length.html): about 69.
+- At 375px wide, the same kinds of pages show about 33 to 44 characters per line.
+
+**Key terms**
+
+- **Measure**: the width of a text column, in characters.
+- **ch**: a CSS length about as wide as the digit 0 in the current font.
+- **Characters per line (CPL)**: the usual way to state line length.
+
+**Prompt template**
+
+```plain
+Limit the width of running text.
+- Paragraphs and articles: maximum [66] characters wide (set the width in characters, not pixels), centered or left-aligned in the page.
+- Never wider than 80 characters. On phones the text fills the screen with a comfortable side margin.
+- Tables, code blocks, images, and cards may be wider than the text column.
+- Check at 1440px wide: no paragraph is wider than the limit.
+```
+
+## Font pairing and families
+
+**What it is.** Choosing which fonts to use, and how many. Each family has a job. A common setup is one family for headings and one for body text, plus a monospace family for code and numbers. A brand typeface often goes on large display text and a plainer one on small text.
+
+<TypographyDemo variant="pairing" />
+
+**Good defaults**
+
+- **Rule of thumb:** one or two families, plus an optional monospace one. Give each family a single job.
+- Apple's HIG advises minimizing the number of typefaces, because mixing many makes the interface harder to read.
+- Material Design 3 splits the roles: the brand typeface for display and headline styles, a plain typeface for body and label styles.
+- Butterick says a professional font is the fastest improvement to any document.
+- NN/g recommends a clean typeface for legibility, and warns that handwriting and gothic styles reduce it.
+- Always list a fallback. MDN advises ending every font list with a generic family such as sans-serif.
+- Every font file costs load time. web.dev advises the woff2 format and few files. [How web fonts work](/blog/how-web-fonts-work) covers loading.
+
+**Avoid**
+
+- Three or more families that all look similar but not the same.
+- Letting the browser fake bold or italic. MDN notes that when a face is missing, the browser may synthesize one, and the result is usually worse.
+- A decorative font for body text.
+- Loading every weight of every family "just in case".
+
+**Seen on**
+
+Families were read from the fonts each page loaded, in December 2026.
+
+- [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): Geist Sans and Geist Mono.
+- [GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git): Mona Sans and Mona Sans Mono.
+- [MDN: CSS grid basic concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): Inter and JetBrains Mono.
+- [React docs](https://react.dev/learn): Optimistic Display, Optimistic Text, and Source Code Pro.
+- [overreacted.io](https://overreacted.io/a-chain-reaction/): Merriweather for body text and Montserrat for headings. Two families, with clear jobs.
+
+**Documented in**
+
+- [Material Design 3: Fonts](https://m3.material.io/styles/typography/fonts): Roboto as the default, with a fallback chain, and Roboto Mono where numbers need to line up.
+- [Carbon: Typography overview](https://carbondesignsystem.com/elements/typography/overview/): IBM Plex Sans, Serif, and Mono.
+- [Apple HIG: Typography](https://developer.apple.com/design/human-interface-guidelines/typography): the system font, and the advice to minimize typefaces.
+
+**Key terms**
+
+- **Typeface (font family)**: a design in all its weights and styles, like Inter.
+- **Font**: one weight or style of a family, such as Inter Bold.
+- **Serif and sans-serif**: with or without small strokes at the ends of letters.
+- **Monospace**: every character has the same width. Used for code and aligned numbers.
+- **Fallback font (generic family)**: what shows if the first font is missing.
+- **Faux bold (synthesis)**: bold or italic faked by the browser when the real one is missing.
+
+**Prompt template**
+
+```plain
+Use at most two font families plus one monospace family.
+- Headings: [family]. Body, labels, and buttons: [family]. Code and tabular data: [monospace family].
+- Each family has one job, and no other family appears anywhere.
+- Load only the weights in use: [400, 500, 600]. Use a variable font if one is available.
+- Add a fallback system font to every font list, and never rely on faux bold or italic.
+- If the heading font changes the look of the page, say what it is for.
+```
+
+## Weights
+
+**What it is.** How thick the strokes of the letters are. Fonts offer named weights: regular 400, medium 500, semibold 600, bold 700, and others. Weight shows importance, and it also changes how much space the text takes.
+
+<TypographyDemo variant="weights" />
+
+**Good defaults**
+
+- **Rule of thumb:** three weights are enough: 400 for body text, 500 for labels and buttons, and 600 or 700 for headings.
+- Apple's HIG says to avoid the Ultralight, Thin, and Light weights, and prefer Regular, Medium, Semibold, or Bold.
+- Butterick: use bold or italic for emphasis, one or the other, and as little as possible. Use bold for headings.
+- Material Design 3 has emphasized text styles with heavier weights, used for selected states and primary actions.
+- On a dark surface, NN/g notes that very thin fonts get swallowed, very thick ones bleed, and light-on-dark text appears bolder than the same weight in dark-on-light.
+- MDN: weight accepts any number from 1 to 1000, so a variable font can use values like 450.
+
+**Avoid**
+
+- Light or thin weights for small text.
+- Bold paragraphs. When everything is bold, nothing is.
+- Asking for a weight the font does not include, so the browser fakes it.
+
+**Seen on**
+
+- [MDN: CSS grid basic concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): weights 400, 600, and 700.
+- [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): variable font weights 400, 450, and 500.
+- Buttons at 500: the [Vercel](https://vercel.com/) and [Notion](https://www.notion.com/product/ai) home pages and the [shadcn/ui button page](https://ui.shadcn.com/docs/components/button) all set button text in weight 500.
+
+**Key terms**
+
+- **Weight**: stroke thickness, from 100 (thin) to 900 (black).
+- **Variable font**: one file that covers a range of weights, widths, or other axes.
+- **Emphasized style**: a heavier version of a text style, for the selected item or main action.
+
+**Prompt template**
+
+```plain
+Use three font weights only.
+- 400 for body text and captions, 500 for labels, buttons, and table headers, 600 for headings.
+- No weight under 400 anywhere. No bold body paragraphs.
+- Emphasis inside a paragraph uses either bold or italic, never both, and sparingly.
+- Load only these three weights, so the browser never fakes one.
+```
+
+## Letter spacing
+
+**What it is.** Extra or reduced space between all letters, also called tracking. It is separate from kerning, which adjusts specific pairs of letters. The unit is usually em, a fraction of the font size, so the spacing scales with the text.
+
+<TypographyDemo variant="tracking" />
+
+**Good defaults**
+
+- Butterick: add 5 to 12% letter spacing (0.05 to 0.12em) to all-caps and small-caps text, and none to lowercase.
+- Butterick on headlines: typographers often remove the added space from lowercase at large sizes.
+- Butterick on all caps: acceptable for less than one line, such as short headings, labels, and captions. Always add letter spacing. Never set whole paragraphs in capitals.
+- **Rule of thumb:** capital labels at +0.05 to +0.1em, body text at 0, and large headings at -0.01 to -0.05em.
+- Apple documents that tracking depends on size. For its system font, the tracking is +0.24pt at 6pt, 0 at 12pt, and -0.43pt at 17pt.
+- **Standard:** WCAG 1.4.12 requires that content stay readable when a reader sets letter spacing to 0.12em, so never rely on exact widths.
+- MDN: do not add letter spacing to scripts that connect letters, such as Arabic.
+
+**Avoid**
+
+- All-caps text with no added space.
+- Tight tracking on small text, where letters touch.
+- Fixed-width boxes around text. They break when letter spacing changes.
+
+**Seen on**
+
+- [Tailwind CSS docs](https://tailwindcss.com/docs/responsive-design): sidebar section labels are 12px uppercase, weight 500, with 0.1em letter spacing.
+- [GitHub pricing](https://github.com/pricing): uppercase 14px labels with 0.015em, a small addition.
+- Large headings: [Next.js docs](https://nextjs.org/docs/app/getting-started/installation) -0.05em at 40px, [Vercel](https://vercel.com/) -0.06em at 64px, [Notion](https://www.notion.com/product/ai) -0.033em at 64px, [Tailwind CSS docs](https://tailwindcss.com/docs/responsive-design) -0.025em at 30px, [Stripe](https://stripe.com/) -0.02em at 48px. [React docs](https://react.dev/learn) and [GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git) leave headings at 0.
+
+**Key terms**
+
+- **Letter spacing (tracking)**: uniform space added between all letters.
+- **Kerning**: spacing adjusted for specific letter pairs, usually done by the font itself.
+- **em**: a length equal to the current font size.
+- **All caps**: text set entirely in capital letters.
+
+**Prompt template**
+
+```plain
+Control letter spacing in em, not pixels.
+- Body text: 0.
+- Uppercase labels (12 to 13px, weight 500): +0.08em.
+- Headings 32px and larger: -0.02em. Do not add negative spacing to text under 24px.
+- Uppercase is only for labels, tags, and column headers under one line. Never for sentences or buttons.
+- Layouts must survive a user setting letter spacing to 0.12em: no fixed-width text boxes.
+```
+
+## Headings and body
+
+**What it is.** How headings and body text divide a page. Part 3 covers why headings stand out. This section covers the typography rules: how many levels, how the lines wrap, and how much space goes around a heading.
+
+<TypographyDemo variant="headings" />
+
+**Good defaults**
+
+- **Standard:** W3C's headings tutorial says the level should reflect structure, not looks, and levels should not be skipped. Size and style are separate and are set in CSS.
+- Butterick: use three heading levels at most, and two is better. Do not use all caps, underline, centering, or Title Case. Space above and below a heading is the best emphasis, and the size should grow only a little.
+- MDN: balanced wrapping makes the lines of a heading about equal in length, and it is limited to about 6 lines in Chromium and 10 in Firefox. The pretty setting favors good wrapping in body text, with fewer short last lines.
+- NN/g found that most people scan: 79% always scan a page, and 16% read word by word. Use meaningful subheadings so scanning works.
+- **Rule of thumb:** heading line height of 1.1 to 1.3, and more space above a heading than below it, so it clearly belongs to the text that follows.
+
+**Avoid**
+
+- Choosing a heading level for its size. Pick the right level, then style it.
+- A heading that wraps and leaves one word alone on the last line.
+- Centered headings above left-aligned paragraphs, unless the text is one short phrase.
+
+**Seen on**
+
+- [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): the page title has balanced wrapping and a 1.2 line height.
+- [Vercel](https://vercel.com/) and [Notion](https://www.notion.com/product/ai): 64px home page headlines with balanced wrapping and a line height of 1.0.
+- [Stripe](https://stripe.com/): a 48px headline using the pretty wrapping setting and a 1.15 line height.
+- [React docs](https://react.dev/learn): a 40px title at weight 700 and 1.25 line height, then 28px section headings.
+
+**Key terms**
+
+- **Heading level (h1 to h6)**: the rank of a heading in the document outline.
+- **Balanced wrapping**: breaking a short block of text so all lines are about the same length.
+- **Orphan / widow**: a very short last line of a paragraph, such as a single word.
+- **Hyphenation**: splitting a long word at the end of a line with a hyphen.
+
+**Prompt template**
+
+```plain
+Style headings by structure first.
+- One h1 per page, then h2 and h3 in order, never skipping a level. Pick the level for the outline, and style the size separately.
+- Use two or three visual levels. Headings use weight 600, line height 1.2, and balanced wrapping.
+- More space above a heading than below it, so it joins the text that follows.
+- Paragraphs use pretty wrapping to avoid one-word last lines. Headings are left-aligned, in sentence case, with no hyphenation.
+```
+
+## Fluid type
+
+**What it is.** Text that grows smoothly with the screen width instead of jumping at breakpoints. You choose three values: the smallest size, a preferred size that grows with the width of the window, and the largest size. The browser always uses the middle value, never going below the smallest or above the largest. The CSS function for this is called clamp. A fixed size never changes, and a stepped size changes at a few breakpoints.
+
+<TypographyDemo variant="fluid" />
+
+**Good defaults**
+
+- MDN defines the clamp function as a minimum, a preferred value, and a maximum, and the result is the preferred value limited to the range between them.
+- Utopia describes the method: define one type scale for a small screen and one for a large screen, then interpolate between them. Its example grows the ratio from 1.2 at a 320px screen to 1.333 at a 1500px screen.
+- web.dev warns against sizing text only by viewport width, because the reader then cannot resize it. Mix in a rem value so zoom and the browser's text setting still work, and set the minimum at 1rem or more so text never gets smaller than the reader's preference.
+- Utopia quotes a caution from Adrian Roselli: clamp can limit the maximum size when a reader sets a browser zoom preference. Test it at 200%.
+- **Rule of thumb:** use fluid sizes for large headings and display text, where the difference between a phone and a desktop is large. Keep body text steady, or let it move only a little.
+
+**Avoid**
+
+- Sizes set from the viewport width alone, with no rem part.
+- Fluid sizes with no maximum. Headings then grow without limit on a huge screen.
+- Fluid body text so that the same paragraph looks different on every device.
+
+**Seen on**
+
+Heading sizes were measured at widths from 320px to 1920px.
+
+- Fluid: [Every Layout](https://every-layout.dev/layouts/sidebar/) grows its page title from 41.6px at 320px wide to 76px at 1280px and 89.6px at 1920px, and it was still growing at 1920px.
+- Fluid with a maximum: [Utopia's clamp article](https://utopia.fyi/blog/clamp) grows its title from 30.2px at 320px to 37.5px at 1280px, then stays at 37.5px.
+- Stepped: the [Linear](https://linear.app/) home page title is 38px up to 600px wide, 56px from 768 to 1024px, and 64px from 1280px. [Apple's iPhone page](https://www.apple.com/iphone/) steps through 48, 64, and 80px. [Vercel](https://vercel.com/) uses 48px up to 900px and 64px from 1024px.
+- Fixed: [overreacted.io](https://overreacted.io/a-chain-reaction/) and [GitHub Docs](https://docs.github.com/en/get-started/start-your-journey/about-github-and-git) keep their titles at 40px at every width.
+
+**Documented in**
+
+- [Utopia: Clamp](https://utopia.fyi/blog/clamp) and [Designing with fluid type scales](https://utopia.fyi/blog/designing-with-fluid-type-scales).
+- [web.dev: Typography](https://web.dev/learn/design/typography).
+- [MDN: clamp()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp).
+
+**Key terms**
+
+- **Fluid type**: size that changes continuously with the viewport.
+- **clamp**: a CSS function that takes a minimum, a preferred value, and a maximum.
+- **Viewport width (vw)**: a length equal to 1% of the window width. On its own it ignores the reader's text setting.
+- **Breakpoint**: a screen width where the layout or size changes in a step.
+- **Interpolation**: calculating the values between two known points.
+
+**Prompt template**
+
+```plain
+Make heading sizes fluid between a phone and a desktop. Body text stays [16px].
+- Display and h1: [28px] at 320px wide, growing smoothly to [48px] at 1280px wide, never larger.
+- h2: [22px] to [32px] over the same range. h3 and smaller are fixed.
+- Build each size from a rem part plus a window-width part, so browser zoom and the reader's text size still work.
+- The smallest value is never below the user's base size. Test at 320px, 768px, 1280px, and 200% zoom.
+```
+
+## Numbers and tabular figures
+
+**What it is.** Most fonts draw digits with different widths: a 1 is narrower than an 8. These are proportional figures, and they look good in sentences. Tabular figures give every digit the same width, so digits stack in columns. Use them wherever numbers are compared or change: tables, prices, timers, and dashboards. It is an OpenType feature called tnum, and CSS exposes it as a font setting.
+
+<TypographyDemo variant="numbers" />
+
+**Good defaults**
+
+- MDN describes tabular figures as the set where all numbers are the same size, so they align easily in tables, with proportional figures as the alternative. MDN also lists slashed zeros, which help tell 0 from O.
+- Material Design 3 recommends Roboto Mono where numbers must line up. It says monospaced fonts are easier to scan vertically, keeping numbers aligned.
+- NN/g's typography glossary lists monospaced fonts as useful for tables.
+- **Rule of thumb:** right-align numeric columns, use the same number of decimals in a column, and keep the unit in the column header instead of every cell.
+- **Rule of thumb:** use tabular figures in tables, prices, counters, and live values. Leave body text on proportional figures.
+- Not every font has tabular figures. Check the font, or use a monospace one for the numbers.
+
+**Avoid**
+
+- Left-aligned numbers, where a 1,000 and a 99 cannot be compared at a glance.
+- Values that change width as they update, like a countdown that jiggles every second.
+- A different number of decimals in the same column.
+
+**Seen on**
+
+- [TradingView market movers](https://www.tradingview.com/markets/stocks-usa/market-movers-active/): all 477 numeric cells use lining and tabular figures. In five numeric columns (change, volume, relative volume, market cap, and P/E), the first twelve rows in each column share one right edge.
+- [LeetCode problem set](https://leetcode.com/problemset/): all 128 numeric values use tabular figures.
+- [shadcn/ui dashboard example](https://ui.shadcn.com/examples/dashboard): all 7 numeric values use tabular figures in Geist.
+- [Stripe](https://stripe.com/): 31 of 36 numbers on the home page use tabular figures.
+- Not every data-heavy page does. In the same check, CoinMarketCap, CoinGecko, and Wise did not use them.
+
+**Documented in**
+
+- [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric).
+- [Material Design 3: Fonts](https://m3.material.io/styles/typography/fonts).
+- [NN/g: Typography terms](https://www.nngroup.com/articles/typography-terms-ux/).
+
+**Key terms**
+
+- **Tabular figures (tnum)**: digits that all have the same width.
+- **Proportional figures**: digits whose widths follow their shapes.
+- **Lining figures**: digits that sit on the baseline at capital height. The alternative, oldstyle, has digits that rise and fall like lowercase.
+- **Slashed zero**: a zero with a slash, to tell it from the letter O.
+- **Right-aligned**: text that lines up on its right edge. For numbers, the digits then line up by place value.
+
+**Prompt template**
+
+```plain
+Format numbers in tables and dashboards.
+- Numeric columns: right-aligned, tabular figures, same decimals in every row, and a right-aligned header.
+- Put units in the column header, not in every cell.
+- Live values (prices, counters, timers) use tabular figures so they do not change width as they update.
+- Text columns stay left-aligned. Body text keeps proportional figures.
+- If the main font has no tabular figures, use the monospace font for the numbers.
+```
+
+## Text in UI components
+
+**What it is.** Buttons, form labels, helper text, captions, and menu items are text with a job. They are usually short, small, and read quickly, so clear wording and the right size matter more than style.
+
+<TypographyDemo variant="ui" />
+
+**Good defaults**
+
+- Apple's HIG says button labels should be a few words and consider starting with a verb, such as "Add to Cart". NN/g agrees that command labels should be brief and informative, and should lead with verbs.
+- **Standard:** Apple sets a minimum button hit area of 44 by 44 points. WCAG 2.5.8 sets a lower minimum of 24 by 24 CSS pixels.
+- Apple on text fields: a placeholder disappears when you type, so also include a separate label. This holds on the web too. A visible label always stays.
+- **Rule of thumb:** 14px labels and buttons in weight 500, 12px for helper text and captions, and sentence case.
+- Material Design 3 recommends emphasized text styles for selected states and primary actions.
+- **Standard:** small text must still meet WCAG 1.4.3, a 4.5:1 contrast ratio. A muted color for hints is fine only if it passes.
+- WCAG 1.4.5: use real text, not images of text, so it scales and can be read aloud.
+- Apple on Dynamic Type, its text-size setting: layouts must adapt and truncation should be minimized.
+
+**Avoid**
+
+- Placeholder text as the only label.
+- Tiny uppercase button labels with no letter spacing.
+- Labels in images, or truncated labels with no other way to read them.
+- Greyed hints that fail contrast.
+
+**Seen on**
+
+Button text was measured at 1280px.
+
+- [Vercel](https://vercel.com/): 16px, weight 500, 40px tall.
+- [Notion](https://www.notion.com/product/ai): 16px, weight 500, 48px tall.
+- [shadcn/ui button page](https://ui.shadcn.com/docs/components/button): 14px, weight 500, 32px tall.
+- [Apple iPhone page](https://www.apple.com/iphone/): 17px, weight 400, 44px tall.
+- All four use sentence case with no added letter spacing.
+
+**Documented in**
+
+- [Apple HIG: Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), [Text fields](https://developer.apple.com/design/human-interface-guidelines/text-fields), and [Labels](https://developer.apple.com/design/human-interface-guidelines/labels).
+- [NN/g: UI copy](https://www.nngroup.com/articles/ui-copy/).
+- [WCAG 2.5.8: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html).
+
+**Key terms**
+
+- **Label**: the visible text that names a form field or control.
+- **Placeholder**: hint text inside an empty field that disappears when you type.
+- **Helper text (hint)**: a short line under a field that explains what to enter.
+- **Caption**: small text that describes an image, chart, or table.
+- **Sentence case**: only the first word and proper names are capitalized.
+- **Hit area (target size)**: the area that responds to a tap or click.
+
+**Prompt template**
+
+```plain
+Set text in UI components.
+- Buttons: [14px], weight 500, sentence case, 2 to 3 words starting with a verb ("Save changes", not "Submit"). At least 40px tall.
+- Form fields: a visible label above each field in [14px] weight 500. Placeholders only show example values, never replace the label.
+- Helper and error text: [12px], directly under the field, contrast at least 4.5:1.
+- Captions: [12px], regular weight, muted color that still meets 4.5:1.
+- Real text only, no text in images. Labels wrap instead of truncating.
+```
+
+## Dark mode
+
+**What it is.** Text on a dark surface behaves differently. Light text on a dark background appears bolder, glows, and can blur at the edges. The fix is not a color swap. It is a different pairing of brightness, weight, and surface color.
+
+<TypographyDemo variant="dark" />
+
+**Good defaults**
+
+- **Standard:** the WCAG 1.4.3 contrast minimum applies in every theme: 4.5:1 for normal text and 3:1 for large text, which WCAG defines as 18 point, or 14 point bold.
+- Apple's dark-mode guidance: at least 4.5:1, strive for 7:1 for custom small text, test with the Increase Contrast setting, and soften white backgrounds. It also advises against an app-specific appearance setting.
+- web.dev: avoid pure white. It suggests something like rgb(250, 250, 250), to prevent glowing and bleeding.
+- NN/g reviewed research and did none of its own. It reports that light mode reads better for people with normal vision, and dark mode may help some people with low vision. It suggests offering a switch, following the system dark-mode setting, and not defaulting to dark for a general audience. It notes that one text color at different opacities works well, and that elements nearer the top should be lighter.
+- **Rule of thumb:** off-white text on a dark gray surface instead of pure black, with regular weight and no weights below 400. The pages measured below use text colors from #D1D5DC to #FAFAFA.
+
+**Avoid**
+
+- Pure white, thin text on pure black.
+- Reusing light-mode colors unchanged.
+- Light-mode shadows and thin borders that vanish on dark surfaces.
+- Muted gray hints that fall under 4.5:1.
+
+**Seen on**
+
+Colors were read with the page set to the dark color scheme, December 2026.
+
+- [React docs](https://react.dev/learn): #F6F7F9 text on #23272F, a 13.97:1 contrast ratio.
+- [shadcn/ui docs](https://ui.shadcn.com/docs/components/button): #FAFAFA on #0A0A0A, 18.97:1.
+- [Tailwind CSS docs](https://tailwindcss.com/docs/responsive-design): #D1D5DC on #030712, 13.67:1.
+- [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): #EDEDED on #000000, 17.94:1.
+- [MDN: CSS grid basic concepts](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts): #FFFFFF on #18191B, 17.59:1. Four of the five use an off-white, and none uses pure white on pure black.
+
+**Documented in**
+
+- [Apple HIG: Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode).
+- [web.dev: prefers-color-scheme](https://web.dev/articles/prefers-color-scheme).
+- [NN/g: Dark Mode vs. Light Mode](https://www.nngroup.com/articles/dark-mode/) and [Dark Mode: How Users Think About It and Issues to Avoid](https://www.nngroup.com/articles/dark-mode-users-issues/).
+
+**Key terms**
+
+- **Dark mode (dark theme)**: a color scheme with light text on a dark surface.
+- **prefers-color-scheme**: the browser setting that tells a page whether the user's system is in dark or light mode.
+- **Halation (glow)**: bright text seeming to bleed into a dark background.
+- **Contrast ratio**: a number from 1:1 to 21:1 comparing the brightness of text and its background.
+
+**Prompt template**
+
+```plain
+Design text for dark mode.
+- Surface: a dark gray from the design tokens, never pure black. Text: an off-white token, never pure white.
+- Body text is regular weight (400) or heavier. No light or thin weights.
+- Body text contrast at least 7:1. Small hints and captions at least 4.5:1. Report the ratio for each text color.
+- Follow the system color scheme, and offer a manual switch.
+- Use one text color at different opacities for hierarchy, not many unrelated grays.
+```
+
+## Accessibility
+
+**What it is.** Typography is where most accessibility problems start: text too small, too faint, too tight, or locked in boxes that cannot grow. The WCAG success criteria below are the rules to build against. Levels are A, AA, and AAA, and AA is the usual target.
+
+<TypographyDemo variant="spacing" />
+
+**Good defaults**
+
+| Requirement                     | What it says                                                                                                                                                                                                        |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1.4.4 Resize Text (AA)          | Text can be resized up to 200% without assistive technology, with no loss of content or function. Includes controls and labels. Captions and images of text are exceptions.                                         |
+| 1.4.3 Contrast, Minimum (AA)    | 4.5:1 for normal text. 3:1 for large text, which is 18 point, or 14 point bold.                                                                                                                                     |
+| 1.4.12 Text Spacing (AA)        | No loss of content or function when line height is 1.5 times the font size, paragraph spacing is 2 times, letter spacing is 0.12 times, and word spacing is 0.16 times. Content does not have to use these values.  |
+| 1.4.10 Reflow (AA)              | Content fits at a width of 320 CSS pixels with no two-direction scrolling, except content such as data tables.                                                                                                      |
+| 1.4.5 Images of Text (AA)       | Use real text, not pictures of text, except logos and where an image is essential.                                                                                                                                  |
+| 1.4.8 Visual Presentation (AAA) | For blocks of text: width of no more than 80 characters, not justified, line spacing of at least 1.5, paragraph spacing of at least 1.5 times the line spacing, and resizable to 200% without horizontal scrolling. |
+
+- **Justified text:** WCAG explains that justified text creates uneven gaps, called rivers of white, that make reading harder for some people. Butterick calls it a matter of preference, but it needs hyphenation, and advises left-aligned text on the web, because browsers justify roughly. MDN documents automatic hyphenation as a setting.
+- **Rule of thumb:** use left-aligned text, relative units for font sizes, line heights, and widths, and heights that grow with content. Test with the browser zoom at 200%, a 320px window, and the WCAG text-spacing values applied.
+- Apple's equivalent is Dynamic Type. Support it, let layouts adapt, and prioritize the most important content as sizes grow.
+
+**Avoid**
+
+- Fixed-height boxes around text, which clip it when the text grows.
+- Disabling zoom or locking font sizes.
+- Justified paragraphs, and long lines of capitals.
+- Conveying meaning by color alone. Part 3 covers contrast and color in more detail.
+
+**Seen on**
+
+- [overreacted.io](https://overreacted.io/a-chain-reaction/), [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts), [Wikipedia](https://en.wikipedia.org/wiki/Typography), and the [Next.js docs](https://nextjs.org/docs/app/getting-started/installation): body text followed the root font size when we doubled it. See [base size](#base-size).
+
+**Documented in**
+
+- [WCAG 1.4.4: Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), [1.4.12: Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html), [1.4.3: Contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), [1.4.8: Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html), and [1.4.10: Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
+- [Butterick's Practical Typography: Justified text](https://practicaltypography.com/justified-text.html).
+
+**Key terms**
+
+- **WCAG**: Web Content Accessibility Guidelines, from the W3C. Version 2.2 is current.
+- **Success criterion**: one testable rule, like 1.4.4.
+- **Conformance level (A, AA, AAA)**: how strict a criterion is. AA is the common legal and practical target.
+- **Reflow**: content rearranging into one column at narrow widths and high zoom instead of scrolling sideways.
+- **Rivers of white**: gaps that line up through justified text and make a visible channel.
+- **Dynamic Type**: Apple's setting that lets people choose a text size across apps.
+
+**Prompt template**
+
+```plain
+Make all text accessible to WCAG 2.2 AA.
+- Sizes, line heights, and widths in relative units. Text containers grow with their content: no fixed heights.
+- Works at 200% browser zoom, and at 320px wide without sideways scrolling (except wide tables).
+- Still works when a user overrides: line height 1.5, paragraph spacing 2x, letter spacing 0.12em, word spacing 0.16em.
+- Contrast at least 4.5:1 for normal text, 3:1 for large text.
+- Left-aligned text, never justified. Real text, never images of text.
+- Test each point and list any text that fails.
+```
+
+## Common mistakes
+
+| Mistake                                        | What goes wrong                     | Fix                                                |
+| ---------------------------------------------- | ----------------------------------- | -------------------------------------------------- |
+| Body text at 12 to 13px                        | Tiring to read, hard for many users | 16px for reading, 14px in dense UI                 |
+| Paragraphs 120+ characters wide                | Eyes lose the next line             | Cap at 66 characters, never above 80               |
+| Line height 1.0 to 1.2 on paragraphs           | Lines crowd each other              | 1.4 to 1.6                                         |
+| Fixed pixel font sizes                         | Ignores the reader's text setting   | Use rem and test at 200%                           |
+| Sizes that are too close together              | Hierarchy is unclear                | Use a ratio of 1.125 or more and few steps         |
+| Three or more font families                    | Page looks unplanned                | Two families plus a monospace one                  |
+| Thin weights for small text                    | Words fade, especially in dark mode | Regular 400 or heavier                             |
+| Uppercase text with no extra spacing           | Letters look cramped                | Add 0.05 to 0.1em                                  |
+| Large headings with default or loose tracking  | Look loose and unfinished           | Slightly negative tracking, tighter line height    |
+| Viewport units alone for font size             | Zoom does not work                  | Mix a rem value into the formula and set a minimum |
+| Left-aligned or proportional numbers in tables | Digits do not line up               | Right-align with tabular figures                   |
+| Placeholder instead of a label                 | The label vanishes when typing      | Visible label above the field                      |
+| Pure white on pure black                       | Glow and eye strain                 | Off-white on dark gray                             |
+| Fixed-height boxes around text                 | Text is cut off when it grows       | Let the box grow with the content                  |
+| Justified paragraphs                           | Uneven gaps and rivers of white     | Left-align                                         |
+
+## Before you send the prompt
+
+Every typography prompt gets better with the same details.
+
+- **Give the base size and the scale.** Name the base, the ratio, and the allowed sizes, so nothing is invented.
+- **Say line height and line length as numbers.** Plain multiples for line height, and a maximum in characters for the measure.
+- **Limit the families and weights.** Name each family's job, and the three weights in use.
+- **Name the tracking rules:** none on body text, added on capitals, slightly negative on large headings.
+- **Decide fixed, stepped, or fluid for headings.** Give the smallest size, the largest size, and the screen widths they apply to.
+- **Say how numbers behave.** Right-aligned, tabular figures, same decimals.
+- **Describe dark mode separately.** Off-white on dark gray, regular weight, and the contrast target.
+- **Name the accessibility checks:** 200% zoom, 320px wide, the text-spacing override, and contrast ratios.
+- **Ask for a report.** Have the tool list every font size, weight, and line height it used, so you can check the scale.
+
+**Starter prompt**
+
+```plain
+Set up the typography for [product] in [stack]. Use the existing design tokens. No new dependencies.
+
+Scale
+- Base [16px], ratio [1.25]. Roles: caption, body, subheading, heading, title, display. Show a table of size, weight, and line height per role.
+- Fonts: [heading family] for headings, [body family] for everything else, [mono family] for code and tabular data. Load only weights [400, 500, 600].
+
+Text rules
+- Body line height [1.6], headings [1.2]. Paragraph width at most [66] characters.
+- Letter spacing: 0 on body text, +0.08em on uppercase labels, -0.02em on headings over 32px.
+- Headings: weight 600, balanced wrapping, more space above than below. One h1, no skipped levels.
+- Display and h1 are fluid from [28px] at 320px wide to [48px] at 1280px wide. Everything else is fixed.
+- Numeric table columns are right-aligned with tabular figures and the same decimals.
+
+Components
+- Buttons: [14px], weight 500, sentence case, verb first. Fields have visible labels. Helper text [12px].
+
+Dark mode and accessibility
+- Off-white text on a dark gray surface, weight 400 or heavier.
+- Sizes in rem, no fixed-height text boxes. Works at 200% zoom, at 320px wide, and with WCAG text-spacing overrides.
+- Contrast at least 4.5:1. Left-aligned text only.
+```
+
+**Review prompt**
+
+```plain
+Review the typography of [page or component]. Report problems, do not change anything yet.
+1. List every font size, weight, line height, and family in use. Flag any size that is not on the scale.
+2. Measure the body text width in characters at 1440px and at 375px. Flag anything over 80 or under 35 (except in narrow components).
+3. Check line height: body at least 1.4, headings 1.1 to 1.3, all unitless.
+4. Check that sizes are in rem and that nothing is clipped at 200% zoom, at 320px wide, or with line height 1.5, letter spacing 0.12em, and word spacing 0.16em.
+5. Check uppercase text for added letter spacing, and headings for balanced wrapping and no one-word last lines.
+6. Check numeric columns: right-aligned, tabular figures, same decimals.
+7. Check contrast of every text color in light and dark mode, and flag pure white on pure black.
+8. For each problem give the element, the current value, and the fix.
+```
+
+Next, part 7 covers responsive design: how layouts adapt from phones to large screens.
+
+## References
+
+- [WCAG 2.2: Understanding 1.4.4, Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html)
+- [WCAG 2.2: Understanding 1.4.12, Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html)
+- [WCAG 2.2: Understanding 1.4.3, Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- [WCAG 2.2: Understanding 1.4.8, Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)
+- [WCAG 2.2: Understanding 1.4.10, Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html)
+- [WCAG 2.2: Understanding 2.5.8, Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)
+- [W3C WAI: Headings](https://www.w3.org/WAI/tutorials/page-structure/headings/)
+- [MDN: font-size](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-size)
+- [MDN: line-height](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height)
+- [MDN: letter-spacing](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/letter-spacing)
+- [MDN: font-weight](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-weight)
+- [MDN: font-variant-numeric](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric)
+- [MDN: font-synthesis](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-synthesis)
+- [MDN: text-wrap](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap)
+- [MDN: text-align](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-align)
+- [MDN: hyphens](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/hyphens)
+- [MDN: clamp()](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/clamp)
+- [web.dev: Typography](https://web.dev/learn/design/typography)
+- [web.dev: Text and typography](https://web.dev/learn/css/typography)
+- [web.dev: prefers-color-scheme](https://web.dev/articles/prefers-color-scheme)
+- [Material Design 3: Typography overview](https://m3.material.io/styles/typography/overview)
+- [Material Design 3: Type scale tokens](https://m3.material.io/styles/typography/type-scale-tokens)
+- [Material Design 3: Fonts](https://m3.material.io/styles/typography/fonts)
+- [Apple Human Interface Guidelines: Typography](https://developer.apple.com/design/human-interface-guidelines/typography)
+- [Apple Human Interface Guidelines: Dark Mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode)
+- [Apple Human Interface Guidelines: Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)
+- [Apple Human Interface Guidelines: Text fields](https://developer.apple.com/design/human-interface-guidelines/text-fields)
+- [Apple Human Interface Guidelines: Labels](https://developer.apple.com/design/human-interface-guidelines/labels)
+- [Carbon Design System: Typography overview](https://carbondesignsystem.com/elements/typography/overview/)
+- [Carbon Design System: Type sets](https://carbondesignsystem.com/elements/typography/type-sets/)
+- [NN/g: Legibility, Readability, and Comprehension](https://www.nngroup.com/articles/legibility-readability-comprehension/)
+- [NN/g: Dark Mode vs. Light Mode: Which Is Better?](https://www.nngroup.com/articles/dark-mode/)
+- [NN/g: Dark Mode: How Users Think About It and Issues to Avoid](https://www.nngroup.com/articles/dark-mode-users-issues/)
+- [NN/g: Typography Terms: Glossary](https://www.nngroup.com/articles/typography-terms-ux/)
+- [NN/g: UI Copy: UX Guidelines for Command Names and Keyboard Shortcuts](https://www.nngroup.com/articles/ui-copy/)
+- [NN/g: How Users Read on the Web](https://www.nngroup.com/articles/how-users-read-on-the-web/)
+- [Butterick's Practical Typography: Point size](https://practicaltypography.com/point-size.html)
+- [Butterick's Practical Typography: Line spacing](https://practicaltypography.com/line-spacing.html)
+- [Butterick's Practical Typography: Line length](https://practicaltypography.com/line-length.html)
+- [Butterick's Practical Typography: Justified text](https://practicaltypography.com/justified-text.html)
+- [Butterick's Practical Typography: Letterspacing](https://practicaltypography.com/letterspacing.html)
+- [Butterick's Practical Typography: All caps](https://practicaltypography.com/all-caps.html)
+- [Butterick's Practical Typography: Headings](https://practicaltypography.com/headings.html)
+- [Butterick's Practical Typography: Bold or italic](https://practicaltypography.com/bold-or-italic.html)
+- [Utopia: Clamp](https://utopia.fyi/blog/clamp)
+- [Utopia: Designing with fluid type scales](https://utopia.fyi/blog/designing-with-fluid-type-scales)
+- [A List Apart: More Meaningful Typography](https://alistapart.com/article/more-meaningful-typography/)
+- [Modular Scale](https://www.modularscale.com/)
+- [Every Layout: The Sidebar](https://every-layout.dev/layouts/sidebar/)

@@ -13,9 +13,15 @@ import { BlogPostTitleMeta } from "@/components/blog/BlogPostTitleMeta";
 import { BlogToc } from "@/components/blog/BlogToc";
 import { BlogTocMobile } from "@/components/blog/BlogTocMobile";
 import { BlogTagBadge } from "@/components/blog/BlogTagBadge";
+import { HierarchyDemo } from "@/components/blog/HierarchyDemo";
+import { LayoutDemo } from "@/components/blog/LayoutDemo";
+import { LayoutTypeDemo } from "@/components/blog/LayoutTypeDemo";
+import { PageLayoutDemo } from "@/components/blog/PageLayoutDemo";
 import { ReadingResume } from "@/components/blog/ReadingResume";
 import { RelatedPosts } from "@/components/blog/RelatedPosts";
+import { SectionPatternDemo } from "@/components/blog/SectionPatternDemo";
 import { SeriesNav } from "@/components/blog/SeriesNav";
+import { TypographyDemo } from "@/components/blog/TypographyDemo";
 import {
   SeriesMarkRead,
   SeriesToc,
@@ -152,7 +158,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <MDXRemote
                 source={post.content}
                 options={mdxOptions}
-                components={blogPostMdxComponents}
+                components={{
+                  ...blogPostMdxComponents,
+                  HierarchyDemo,
+                  LayoutDemo,
+                  LayoutTypeDemo,
+                  PageLayoutDemo,
+                  SectionPatternDemo,
+                  TypographyDemo,
+                }}
               />
               {seriesToc ? (
                 <div className="not-prose border-border/40 mt-10 flex flex-col gap-4 border-t pt-6">

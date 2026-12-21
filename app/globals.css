@@ -1109,3 +1109,11 @@ html[data-intro="playing"] [data-intro-bar] {
     transform: none !important;
   }
 }
+
+pre[data-language="plain"] {
+  white-space: pre-wrap;
+
+  & > code {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
